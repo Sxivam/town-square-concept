@@ -16,7 +16,7 @@
     <div class="card"><h3>submit a video</h3><form id="sub"><div class="field"><label for="v-url">link to your post</label><input id="v-url" type="url" required placeholder="https://www.instagram.com/reel/..."></div><div class="field"><label for="v-brief">which brief?</label><select id="v-brief"></select></div><button class="btn hero">send for review</button></form><p class="small dim" style="margin:12px 0 0">Reviewed within two working days. A no always comes with a reason and one free redo.</p></div>
     <div class="card quiet"><h3>your videos</h3><div class="tw"><table id="vids"></table></div></div></div></div>
   <div id="t-sprint" hidden><div class="card"><h3>seven days with your townie</h3><p>Briefs unlock when all three are ticked. A video only works if the workflow is really yours.</p><div id="sprint"></div><div class="meter" style="margin-top:14px"><span id="sprint-m"></span></div></div></div>
-  <div id="t-rules" hidden><div class="grid g2"><div class="card"><h3>the pay</h3><ul class="dots hero"><li><b>$50</b> the day a video is approved</li><li><b>$1.50 per 1,000 views</b> in the first 7 days, up to $300 a video</li><li><b>Boost:</b> the top videos each week get ad money behind them, run from your handle with your OK</li><li><b>$50</b> for each person from your link who is still paying at day 30</li><li>Payouts every Friday</li></ul></div>
+  <div id="t-rules" hidden><div class="grid g2"><div class="card"><h3>the pay</h3><ul class="dots hero"><li><b>$40</b> the day a video is approved</li><li><b>$1.50 per 1,000 views</b> in the first 7 days, up to $300 a video</li><li><b>Boost:</b> the top videos each week get ad money behind them, run from your handle with your OK</li><li><b>$50</b> for each person from your link who is still paying at day 30</li><li>Payouts every Friday</li></ul></div>
     <div class="card quiet"><h3>the rules</h3><ul class="dots"><li>Your own Townie, your own screen, your own words</li><li>One job per video</li><li>Paid partnership label on, always</li><li>Keep the post public for 30 days after payout</li><li>Bought views or bots: no pay and the door closes</li><li>Never show someone else's private email or name on screen</li></ul></div></div></div>
   <div id="t-ref" hidden><div class="card hero-ring"><h3>your link</h3><p>Put it in your bio. It tracks signups for you and it is also how friends join as creators.</p><div class="row"><code id="ref-link" style="background:var(--ground);padding:10px 14px;border-radius:12px;word-break:break-all"></code><button class="btn sm" onclick="TS.copy(this,document.getElementById('ref-link').textContent)">copy</button></div><div class="grid g3" style="margin-top:18px"><div><div class="num h">$50</div><p class="small">per paying user at day 30</p></div><div><div class="num h">$100</div><p class="small">per creator you bring, at their first approved video</p></div><div><div class="num" id="ref-count">3</div><p class="small">people joined from your link (sample)</p></div></div></div></div>
 </main>
@@ -25,16 +25,16 @@
 (function(){
   const s=TS.guard('ugc'); if(!s) return; TS.portalNav(s);
   document.getElementById('hello').innerHTML='hey '+s.name.split(' ')[0].replace(/[<>&]/g,'')+', <b>what did your townie do today?</b>';
-  const BR=[{id:'b1',t:'meet my townie',job:'Introduce it by name. One thing it did this week.',f:'$50 + views',tag:'evergreen'},
-    {id:'b2',t:'before 9am',job:'Screen record the inbox it cleared and the replies it drafted overnight.',f:'$50 + views',tag:'hot this week'},
-    {id:'b3',t:'i texted my assistant',job:'One text message in, one booked meeting out.',f:'$50 + views',tag:'evergreen'},
-    {id:'b4',t:'a day with my townie',job:'Five moments from one real workday in your job.',f:'$80 + views',tag:'longer'},
-    {id:'b5',t:'two townies, one meeting',job:'You and a teammate let your Townies sort the time between themselves.',f:'$80 + views',tag:'needs a friend'},
-    {id:'b6',t:'the follow up i would have missed',job:'The nudge it sent you on a thread that went quiet.',f:'$50 + views',tag:'sales'}];
+  const BR=[{id:'b1',t:'meet my townie',job:'Introduce it by name. One thing it did this week.',f:'$40 + views',tag:'evergreen'},
+    {id:'b2',t:'before 9am',job:'Screen record the inbox it cleared and the replies it drafted overnight.',f:'$40 + views',tag:'hot this week'},
+    {id:'b3',t:'i texted my assistant',job:'One text message in, one booked meeting out.',f:'$40 + views',tag:'evergreen'},
+    {id:'b4',t:'a day with my townie',job:'Five moments from one real workday in your job.',f:'$40 + views',tag:'longer'},
+    {id:'b5',t:'two townies, one meeting',job:'You and a teammate let your Townies sort the time between themselves.',f:'$40 + views',tag:'needs a friend'},
+    {id:'b6',t:'the follow up i would have missed',job:'The nudge it sent you on a thread that went quiet.',f:'$40 + views',tag:'sales'}];
   const sprintItems=['Connect your email and calendar','Get three daily briefings','Run one routine of your own'];
   let sp=TS.store('ugc-sprint')||[true,true,false];
   let vids=TS.store('ugc-vids')||[{u:'instagram.com/reel/sample-1',b:'before 9am',st:'approved',v:48200,boost:true},{u:'instagram.com/reel/sample-2',b:'meet my townie',st:'approved',v:6100},{u:'tiktok.com/@you/sample-3',b:'i texted my assistant',st:'needs a redo',v:0,why:'A client name is readable at 0:07. Blur it and resend.'}];
-  function earn(v){ return v.st==='approved'?50+Math.min(300,v.v/1000*1.5):0; }
+  function earn(v){ return v.st==='approved'?40+Math.min(300,v.v/1000*1.5):0; }
   function draw(){
     const unlocked=sp.every(Boolean);
     document.getElementById('briefs').innerHTML=BR.map(b=>`<div class="card ${unlocked?'':'quiet'}"><span class="st ${b.tag==='hot this week'?'hot':''}">${b.tag}</span><h3 style="margin-top:10px">${b.t}</h3><p class="small">${b.job}</p><div class="row" style="justify-content:space-between"><b>${b.f}</b>${unlocked?`<button class="btn sm" data-take="${b.t}">take it</button>`:'<span class="small dim">finish your first week</span>'}</div></div>`).join('');
