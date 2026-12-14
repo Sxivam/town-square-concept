@@ -204,7 +204,10 @@
 @media (max-width:480px){.films{grid-template-columns:minmax(0,1fr)}}
 .fl{display:flex;flex-direction:column;gap:10px;min-width:0}
 .fl .v{position:relative;display:block;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line);cursor:pointer}
-.fl .v img,.fl .v video{display:block;width:100%;height:100%;object-fit:cover}
+.fl .v img,.fl .v video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+/* fullscreen: show the whole 4:5 film with black at the sides, never zoomed to fill a wide screen */
+video:fullscreen{object-fit:contain!important;background:#000}
+video:-webkit-full-screen{object-fit:contain!important;background:#000}
 .fl .v .play{position:absolute;left:10px;bottom:10px;background:rgba(21,22,19,.86);color:#fff;font-size:13px;letter-spacing:.02em;border-radius:6px;padding:5px 10px}
 .fl .v:hover{transform:translateY(-2px)}.fl .v{transition:transform .2s var(--out)}
 .fl h3{font-size:21px;margin:4px 0 0}
