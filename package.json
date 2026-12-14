@@ -1,0 +1,18 @@
+{
+  "name": "town-square",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Town Square site plus the operator UGC API (Vercel Node functions in /api).",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "dev:mock": "env -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u ANTHROPIC_API_KEY node dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}

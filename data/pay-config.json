@@ -1,0 +1,43 @@
+{
+  "_note": "One place for every pay rule. Read by the API (api/_lib) and the browser (fetch('/data/pay-config.json')). Edit here, nowhere else.",
+  "currency": "USD",
+  "ugc": {
+    "tracks": {
+      "genz":     { "label": "Gen Z creators",            "base_per_reel": 15, "min_reels_month": 4 },
+      "operator": { "label": "Operators, sales, founders", "base_per_reel": 20, "min_reels_month": 4 }
+    },
+    "base_paid_when": "brief check passed and the reel is live with the paid-partnership label",
+    "cpm_milestones": [
+      { "views": 10000,   "bonus": 10 },
+      { "views": 50000,   "bonus": 40 },
+      { "views": 100000,  "bonus": 75 },
+      { "views": 250000,  "bonus": 150 },
+      { "views": 1000000, "bonus": 400 }
+    ],
+    "milestones_cumulative": true,
+    "milestone_window_days": 30,
+    "ad_spend_share": 0.10,
+    "ad_spend_note": "10% of what Town spends boosting or whitelisting that creator's reel, paid monthly for as long as the ad runs.",
+    "referral_per_creator": 25,
+    "payout_day": "Friday",
+    "payout_min": 25
+  },
+  "power": {
+    "retainer_quarter": 3000,
+    "posts_per_quarter": 6,
+    "ad_spend_share": 0.10,
+    "affiliate_first_year": 0.20,
+    "split": "half at signing, half after post two"
+  },
+  "partners": {
+    "free_days": 60,
+    "member_discount_year_one": 0.30,
+    "revenue_share_first_year": 0.20
+  },
+  "town_plans": [
+    { "id": "starter",    "name": "Starter",    "price": 15 },
+    { "id": "pro",        "name": "Pro",        "price": 49 },
+    { "id": "power",      "name": "Power",      "price": 99 },
+    { "id": "powerplus",  "name": "Power Plus", "price": 199 }
+  ]
+}

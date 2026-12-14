@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@300;400;500&family=Inter:wght@400;450;500&family=Caveat:wght@500&display=swap"><link rel="stylesheet" href="assets/ts.css">
+<title>Ops console · Town Square</title>
+<style>
+  /* ops console: same kit as the rest of the site, tighter */
+  [hidden]{display:none!important}
+  body{font-size:15px}
+  .ad-main{padding-block:22px 60px;max-width:1280px}
+  .ad-main h1.cap{font-size:clamp(28px,3.4vw,38px);margin-bottom:.2em}
+  .ad-main .card{padding:18px}
+  .ad-main .tabs{margin-bottom:16px;position:sticky;top:62px;z-index:5;background:var(--paper);padding-top:8px}
+  .ad-main table{font-size:14px}
+  .ad-main td{padding:8px 12px 8px 0}
+  .ad-main th{padding:6px 12px 6px 0}
+  .mock-bar{background:var(--hero);color:var(--ink);font-size:13px;letter-spacing:.02em;text-align:center;padding:8px 16px}
+  .chip.lilac{background:#ece4f7}.chip.hero{background:#fbecb5}
+  .kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:12px 0 18px}
+  .kpis .card{padding:12px 14px}.kpis .num{font-size:28px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .toolbar input[type=search]{flex:1 1 220px;max-width:320px;padding:7px 10px}
+  .seg{border:0;cursor:pointer;font:inherit;font-size:13px;color:var(--ink)}.seg[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .q-card{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start;margin-bottom:14px}
+  .q-card>.q-head{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+  .q-card h3{font-size:20px;margin:0}
+  .q-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .q-sub{font-size:13px;color:var(--ink-50);letter-spacing:.02em}
+  .q-score{font-family:var(--slab);font-size:30px;line-height:1;color:var(--ink)}
+  .frames{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .frames figure{margin:0;flex:none;width:86px}
+  .frames img{display:block;width:86px;height:auto;max-height:152px;object-fit:cover;border-radius:6px;background:var(--panel-2)}
+  .frames figcaption{font-size:12px;color:var(--ink-50);text-align:center;margin-top:2px}
+  .tx{font-size:14px;color:var(--ink-70);background:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;margin:0}
+  .tx-l{display:block;font-size:13px;color:var(--ink-50);margin:10px 0 4px}
+  .rules td:nth-child(1){width:64px}.rules td{font-size:13px}
+  .rules .rid{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-50)}
+  .q-act textarea{min-height:58px;font-size:14px;padding:8px 10px;margin-bottom:8px}
+  .q-act .row{gap:8px}
+  .btn.ok{background:#e2ecd5;border-color:transparent}.btn.ok:hover{background:#d3e2c1}
+  .btn.no{background:#f6d5d0;border-color:transparent}.btn.no:hover{background:#efc3bc}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .msg{font-size:13px;margin-top:6px;min-height:1em}.msg.err{color:#a3341f}
+  .h-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+  .p-card{display:grid;gap:12px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);align-items:start;margin-bottom:12px}
+  .p-card input{padding:7px 10px;font-size:14px}
+  .p-card .field{margin-bottom:8px}
+  .earn td{padding:4px 10px 4px 0;border-top:0}.earn tr.tot td{border-top:1px solid var(--line);font-weight:500;color:var(--ink)}
+  .grid.mix{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .mix svg{display:block;width:100%;height:auto;overflow:visible}
+  .mix text{font-family:var(--sans);font-size:13px;fill:var(--ink-70)}
+  .mix text.v{fill:var(--ink);font-weight:500}
+  .gate{max-width:440px;margin:40px auto}
+  .empty{padding:26px;text-align:center;color:var(--ink-50)}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;z-index:50;max-width:calc(100% - 32px)}
+  .u-card{display:grid;gap:12px;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);align-items:start;margin-bottom:12px}
+  .u-card textarea{min-height:58px;font-size:14px;padding:8px 10px}
+  .u-card input{padding:7px 10px;font-size:14px}
+  .u-card .field{margin-bottom:8px}
+  .u-nums{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .u-cmd{font-family:ui-monospace,Menlo,monospace;font-size:13px;max-height:none;margin:0 0 6px}
+  @media (max-width:860px){.u-card{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:860px){.q-card,.p-card{grid-template-columns:minmax(0,1fr)}.ad-main .tabs{top:56px}}
+  @media (max-width:640px){.ad-main .tabs{position:static}.nav{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .num{font-size:24px}}
+</style></head><body>
+<div class="concept">concept prototype by Shivam Meet. not an official Town site. internal ops console for the Town team.</div>
+<div id="mock" class="mock-bar" hidden></div>
+<div class="nav"><div class="wrap"><a class="brand" href="./">town <i>square</i></a><span class="chip hero">ops console</span>
+  <div class="links"><span class="small dim" id="who">signed out</span><button class="btn sm ghost" id="refresh" hidden>refresh</button><button class="btn sm ghost" id="signout" hidden>forget token</button></div></div></div>
+
+<main class="wrap ad-main">
+  <div id="gate" class="gate" hidden>
+    <div class="card hero-ring">
+      <span class="slip">ops only: <b>the Town team</b></span>
+      <h3>paste the admin token</h3>
+      <p class="small">Asked once per tab. It stays in this tab's session storage and is sent only to this site's own API.</p>
+      <form id="gate-f" autocomplete="off">
+        <div class="field"><label for="tok">admin token</label><input id="tok" type="password" required autocomplete="off" spellcheck="false"></div>
+        <button class="btn hero" style="width:100%">open the console</button>
+        <p class="msg err" id="gate-msg" role="alert"></p>
+        <p class="small dim" id="gate-hint" hidden style="margin:6px 0 0"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <span class="slip">ops console: <b>operator ugc</b></span>
+    <h1 class="cap">who needs a yes today?</h1>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" aria-controls="v-queue" data-view="queue">queue</button>
+      <button role="tab" aria-selected="false" aria-controls="v-creators" data-view="creators">creators</button>
+      <button role="tab" aria-selected="false" aria-controls="v-posts" data-view="posts">live posts</button>
+      <button role="tab" aria-selected="false" aria-controls="v-mix" data-view="mix">mix</button>
+      <button role="tab" aria-selected="false" aria-controls="v-unread" data-view="unread">can't read</button>
+    </div>
+    <div id="v-queue"></div>
+    <div id="v-creators" hidden></div>
+    <div id="v-posts" hidden></div>
+    <div id="v-mix" hidden></div>
+    <div id="v-unread" hidden></div>
+  </div>
+  <p id="boot" class="empty">loading the console</p>
+</main>
+<script src="assets/ts.js"></script>
+<script src="assets/admin.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/:path((?!router$).*)",
+      "destination": "/api/router?route=:path"
+    }
+  ],
+  "functions": {
+    "api/router.js": {
+      "maxDuration": 60,
+      "includeFiles": "data/**"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/economics",
+      "destination": "/plan",
+      "permanent": false
+    }
+  ]
+}

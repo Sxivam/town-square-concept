@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "formats": [
+    {
+      "id": "story",
+      "name": "my own story",
+      "one_line": "Your real work problem, with a hard number or a named pain in the very first line. Your Townie only shows up once we already care.",
+      "why_it_works": "It reads as a lesson from someone with a real business, not an ad. On both products we studied, the top creator posts open on the operator's own pain or result and bring the product in a third to two thirds of the way through. A plain 'I hired an AI employee' opener tops out far lower. Big play counts were mostly bought, so judge by likes, comments and shares: the founder stories won those too. Repeat posts only held up when each one carried a fresh real number.",
+      "evidence": [
+        { "creator": "owennurminen", "product": "Grok Bot", "platform": "instagram", "note": "Founder 'this changed how I run my business' talking head plus screen recording. 145M plays, 175.4K likes, 25.2K shares. Run as a partner ad in 263 versions, so the plays are paid reach; the shares are the organic signal.", "url": "https://www.instagram.com/owennurminen/reel/DcTtE-muUBM/" },
+        { "creator": "jadesprake", "product": "Grok Bot", "platform": "instagram", "note": "Trades founder opening on her own business ('When I started a Handyman Company at 22...'). 64.1M plays, 49K likes, 378 ad versions.", "url": "https://www.instagram.com/jadesprake/reel/DdHe6WcJ91e/" },
+        { "creator": "pascalbornet", "product": "Viktor", "platform": "linkedin", "note": "A dollar figure in line one, product mid-post. 1,786 reactions and 310 comments: the top creator post in the Viktor set.", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7487801550472499201/" },
+        { "creator": "abigail-clarke", "product": "Viktor", "platform": "linkedin", "note": "Agency founder confession ('When I started my agency 8 years ago...'), product arrives late. 1,498 reactions.", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530401479522729985/" },
+        { "creator": "jordanmurphx", "product": "Viktor", "platform": "linkedin", "note": "Same operator, 6 posts, each with a new number: 4,822 reactions in total, best 1,187. Repeats work only with a fresh receipt.", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7468261336284762112/" },
+        { "creator": "beatricevladut", "product": "Viktor", "platform": "linkedin", "note": "Counter-example: the best plain 'I hired an AI employee' opener reached 501 reactions, about a third of the pain-first posts.", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7521513047753039873/" }
+      ],
+      "length_sec": [30, 90],
+      "beats": [
+        { "t": "0-2s", "do": "Look at the camera and say line one: the problem or the number, from your own week. No hello, no name, no product." },
+        { "t": "2-10s", "do": "Who you are and what you run, in one sentence. 'I run a 12-person agency' is enough." },
+        { "t": "10-30s", "do": "The old way, concretely. What it cost you: a lost deal, a late reply, a Sunday night." },
+        { "t": "30-60s", "do": "Your Townie arrives. Cut to a plain screen recording of it doing the one job on your real account." },
+        { "t": "60-80s", "do": "What changed. Show the number from line one on screen if you can: the count, the thread, the calendar." },
+        { "t": "last 5s", "do": "One call to action, then stop." }
+      ],
+      "hooks": [
+        "I owed [N] people a reply on Monday morning. Two of them were customers.",
+        "Last quarter I lost a deal because my follow-up went out on day four.",
+        "I used to spend the first hour of every day working out who I owed an answer.",
+        "When I started my company I answered every email myself. At [N] clients that broke.",
+        "Every Friday I owe [N] people a status update. Last month I missed three."
+      ],
+      "cta": "One ask at the end: 'comment TOWN and I'll send you my setup' or 'link in my bio'. Never both, and never in the first line.",
+      "rules": [
+        { "id": "story-1", "text": "Line one is a hard number or a named problem from your own work. Check: the first transcript sentence contains a digit or number word, or a concrete work pain (late reply, missed follow-up, unread count, double booking), and is spoken while frames 0-2s show you talking.", "severity": "must" },
+        { "id": "story-2", "text": "The product arrives late. Check: the first time 'Town' or 'Townie' is said falls after the first third of the transcript, and no frame in the first 5 seconds shows a Town logo or screen.", "severity": "must" },
+        { "id": "story-3", "text": "Say who you are and what you run in the first 10 seconds. Check: the transcript's first 40 words name your role or your business.", "severity": "must" },
+        { "id": "story-4", "text": "Show a before and an after. Check: the transcript describes how you did it before, and at least one later frame shows the after on a real screen.", "severity": "must" },
+        { "id": "story-5", "text": "Prove the line-one number on screen if it can be shown. Check: a frame shows the same figure (inbox count, thread, calendar). If none does, the reviewer asks you to confirm it.", "severity": "should" },
+        { "id": "story-6", "text": "Face on camera for the hook. Check: the frames at 0-2s show a person, not a title card.", "severity": "should" },
+        { "id": "story-7", "text": "Don't open with 'I hired an AI employee'. Check: the first transcript sentence does not contain 'AI employee', 'hired an AI' or 'AI assistant'.", "severity": "should" },
+        { "id": "story-8", "text": "End on one call to action. Check: the last transcript sentence holds a single ask (comment keyword or link in bio), not a list.", "severity": "should" }
+      ]
+    },
+    {
+      "id": "hire",
+      "name": "meet my team",
+      "one_line": "Introduce your Townie the way you'd introduce a new hire: a name or a title, and the one job it does. Then show it doing that job.",
+      "why_it_works": "A named teammate with a job is instantly clear, and it sells a role instead of a feature list. It was the most-used angle on Instagram for one competitor (23 of 113 rows) and sits in nearly every top reel and Short. The frame only works with a real person and a real business behind it: generic copies of the 'none of them are human' line got 39 and 131 likes, and a reach of millions came from ad spend on first-person clips of 38-110 seconds.",
+      "evidence": [
+        { "creator": "landonbtw", "product": "Grok Bot", "platform": "youtube", "note": "First-person Short, each bot named with one job (Theo, Scout, Simon). 58.4M views, 132K likes; ad-listed, so most views were bought.", "url": "https://www.youtube.com/shorts/QREHkXXokrs" },
+        { "creator": "albert.olgaard", "product": "Grok Bot", "platform": "instagram", "note": "'Only human on the team' org chart with named bots. 33.8K likes.", "url": "https://www.instagram.com/p/DcnHxFDgv2y/" },
+        { "creator": "aliabdaal", "product": "Viktor", "platform": "instagram", "note": "Hire diary ('When we hired Viktor last month, I genuinely didn't know if the team would actually use him'). The product is 'he', never a tool. 1.5M plays, 972 likes, 413 comments; also run as a partnership ad.", "url": "https://www.instagram.com/reel/DcIxkX2jUmt/" },
+        { "creator": "sophiaamoruso", "product": "Grok Bot", "platform": "instagram", "note": "Founder with named bots (Amp, Dot, Studio) on real fund work. 1.5K likes, 996 comments, the strongest engagement in the set.", "url": "https://www.instagram.com/sophiaamoruso/reel/DcjKig6Th7K/" },
+        { "creator": "eddie_the_lou", "product": "Grok Bot", "platform": "youtube", "note": "'Build an unpaid intern' Short: 14.3M views on 1.3K subscribers after ad spend. Follower count did not predict reach.", "url": "https://www.youtube.com/shorts/phr131EGtsw" },
+        { "creator": "darbypappas", "product": "Grok Bot", "platform": "linkedin", "note": "Agency founder introducing 'Jamie the Chief of Staff', the exact Town pitch, got 15 reactions. The frame alone does not carry a post; the shown work does." }
+      ],
+      "length_sec": [30, 75],
+      "beats": [
+        { "t": "0-2s", "do": "Your team claim, said to camera. Who's on your team and who isn't a person. Only true numbers." },
+        { "t": "2-10s", "do": "Introduce the first Townie: name or title, then its one job. Cut straight to its real output." },
+        { "t": "10-40s", "do": "Up to two more, same pattern: name, job, proof on screen. One is fine." },
+        { "t": "40-60s", "do": "What you still do yourself. 'It drafts, I approve' builds more trust than 'it does everything'." },
+        { "t": "last 5s", "do": "One call to action." }
+      ],
+      "hooks": [
+        "We're a [N]-person team. One of us reads every email before I do.",
+        "Meet the chief of staff I could never afford.",
+        "My best teammate never forgets a next step. Here's what she did this week.",
+        "Our team has two new hires. Neither of them takes a lunch break.",
+        "This is my Townie. It has one job, and it's better at it than I was."
+      ],
+      "cta": "One ask at the end: 'comment TEAM and I'll show you how I set mine up' or 'link in my bio'.",
+      "rules": [
+        { "id": "hire-1", "text": "Introduce each Townie as a hire: a name or a title plus a job. Check: the transcript pairs each name or title with a job ('this is my chief of staff, it runs my calendar'), or a frame shows a name card with a job.", "severity": "must" },
+        { "id": "hire-2", "text": "At most three hires, one job each. Check: count the distinct Townie names or titles introduced in the transcript (3 or fewer), each with one job.", "severity": "must" },
+        { "id": "hire-3", "text": "Every hire is shown working. Check: within about 10 seconds of each introduction, a frame shows that Townie's real output (a draft, an invite, a Slack answer, a CRM note).", "severity": "must" },
+        { "id": "hire-4", "text": "Help you never had, not a job you took away. Check: the transcript has no 'replaced my assistant', 'fired', 'don't need to hire anyone' or similar.", "severity": "must" },
+        { "id": "hire-5", "text": "Team numbers are true. Check: any headcount in the first sentence matches the number of people and Townies actually introduced or shown.", "severity": "must" },
+        { "id": "hire-6", "text": "Call it a teammate. Check: the transcript refers to the Townie by name, title or he / she / they, not mainly as 'the tool' or 'the app'.", "severity": "should" },
+        { "id": "hire-7", "text": "Say what you still approve. Check: the transcript mentions you reading, approving or sending something yourself.", "severity": "should" },
+        { "id": "hire-8", "text": "Make the opening line yours. Check: the first transcript sentence is not one of this brief's example hooks word for word.", "severity": "should" }
+      ]
+    },
+    {
+      "id": "receipt",
+      "name": "the receipt",
+      "one_line": "Proof, not a pitch: a plain screen recording of your Townie doing the job, one real screenshot, or your stack drawn as an org chart with Town in the chief of staff box.",
+      "why_it_works": "Older buyers trust what they can see. Wispr Flow's head of content found that the most boring, ugly ads won with older technical buyers, often a plain 9:16 screen recording about a minute and a half long with a text bar on top. The 'my stack' org chart was the best organic post on both competitors and neither ran it as a paid angle. Receipt reels barely move organically but earn as ads, so they have to be real enough to boost.",
+      "evidence": [
+        { "creator": "leadgenman", "product": "Viktor", "platform": "instagram", "note": "'My whole business runs on 12 AI tools now, so I made them a proper org chart.' 7,248 likes and 1,001 comments, organic: about 73x his paid case-study reel (99 likes).", "url": "https://www.instagram.com/p/DeZxDkON3e7/" },
+        { "creator": "douggrindstaff", "product": "Viktor", "platform": "instagram", "note": "Stack post giving the product the 'Chief of staff' box. 273 likes, 110 comments. His repost two days later got 14.", "url": "https://www.instagram.com/p/Dgamc58p-44/" },
+        { "creator": "hector.serrrano", "product": "Wispr Flow", "platform": "podcast", "note": "On Lenny's Podcast: the more boring and ugly the ad, the better it does with older buyers; a plain screen recording, 1:30 long, with text at the top [40:20]-[42:12]. Creators with 1,000-2,000 followers can out-earn full-time influencers [16:40]-[16:55]." },
+        { "creator": "marcelvelica", "product": "Viktor", "platform": "linkedin", "note": "Text plus one real screenshot of the result ('228 merged PRs'). 1,442 reactions.", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533576540467380224/" },
+        { "creator": "jorgemultifamily", "product": "Viktor", "platform": "instagram", "note": "Counter-example: 10+ screen-recorded receipt reels at 80-1,290 views each organically. Receipts are ad material, not viral material.", "url": "https://www.instagram.com/jorgemultifamily/reel/DgDvR3JTlNV/" }
+      ],
+      "length_sec": [20, 90],
+      "beats": [
+        { "t": "0-2s", "do": "A text bar on top that names the job in plain words, over the first frame of your real screen. Or hold up the org chart." },
+        { "t": "2-60s", "do": "Let it run. One unbroken recording of the Townie doing the job end to end, or walk the chart box by box. Ugly is fine." },
+        { "t": "60-85s", "do": "The after: the cleared inbox, the booked invite, the answered thread. Say what you'd have done by hand." },
+        { "t": "last 5s", "do": "One call to action." }
+      ],
+      "hooks": [
+        "Watch my Townie clear my Monday inbox. No edits.",
+        "This is my inbox before my Townie touched it, and this is it now.",
+        "My week runs on [N] tools, so I drew them an org chart. Town is the chief of staff.",
+        "This meeting took [N] emails across three time zones. I sent none of them.",
+        "Call ends. Watch what's in my inbox before I've stood up."
+      ],
+      "cta": "One ask at the end: 'comment STACK for my org chart' or 'link in my bio'. On LinkedIn, the link goes in the first comment.",
+      "rules": [
+        { "id": "receipt-1", "text": "The proof is your real screen. Check: at least half of the frames are screen captures of a real inbox, calendar, Slack or text thread, or the hand-drawn org chart; none are slides, mockups or stock footage.", "severity": "must" },
+        { "id": "receipt-2", "text": "Name the job in the first 2 seconds. Check: the frames at 0-2s carry on-screen text or a spoken line that names one job (inbox, scheduling, follow-ups, meeting prep, a teammate's question, CRM notes).", "severity": "must" },
+        { "id": "receipt-3", "text": "The result is visible. Check: any count or result you say (drafts, invites, answers) appears in at least one frame; the reviewer notes the second.", "severity": "must" },
+        { "id": "receipt-4", "text": "A full screen means a full redaction pass. Check: in every screen frame, third-party names, email addresses, subject lines and company names are blurred or cropped out.", "severity": "must" },
+        { "id": "receipt-5", "text": "Let the job run. Check: at least 10 seconds of consecutive screen frames show the same task moving forward, not a montage of unrelated screens.", "severity": "should" },
+        { "id": "receipt-6", "text": "Org chart variant: Town holds the chief of staff box. Check: a chart frame shows 'chief of staff' next to Town or your Townie, with at most one job per box; other tools are named neutrally.", "severity": "should" },
+        { "id": "receipt-7", "text": "Say what it saved you. Check: the transcript or on-screen text says what you'd have done by hand or how long it used to take.", "severity": "should" }
+      ]
+    }
+  ],
+  "personas": [
+    {
+      "id": "founder",
+      "label": "founder or ceo",
+      "track": "operator",
+      "who": "Seed to Series B founder or CEO, 30-50. Owns the inbox, the investors and the customers. Seen in the sweep: kangtaewoony, mediaking, dannorrisfounder.",
+      "angles": {
+        "story": {
+          "title": "the reply i owed for days",
+          "prompt": "Film: your phone propped on the desk, front camera, one take; then a screen recording of your inbox. Line one: the real problem with the real number, such as how many threads you owed a reply on Monday or the customer you answered too late. Show: the drafts your Townie left overnight, opened one by one, and you approving one. Town only comes up after you've said what it cost you.",
+          "hook_examples": [
+            "I owed [N] people a reply on Monday morning. Two of them were investors.",
+            "Last quarter I lost a customer because I answered four days late. It wasn't a product problem.",
+            "I used to spend the first hour of every day working out who I owed."
+          ]
+        },
+        "hire": {
+          "title": "meet my chief of staff",
+          "prompt": "Film: talking head at your desk, then cut to each Townie's real thread. Line one: your real team size and who on it isn't a person. Show: a name and job for each Townie, then one real output each, such as a drafted investor update, a moved meeting or a Slack answer to a teammate.",
+          "hook_examples": [
+            "We're [N] people. One of them reads every email before I do.",
+            "Meet the chief of staff I could never afford at seed.",
+            "My team stopped asking me where things stand. They ask my Townie."
+          ]
+        },
+        "receipt": {
+          "title": "my monday inbox, before and after",
+          "prompt": "Film: no face needed. Screen record your inbox at 7am, then the same inbox after your Townie's pass. Line one, as a text bar on top: 'my inbox before my Townie touched it'. Show: the unread count before and after, the drafts folder, one draft opened. Blur every name and subject line.",
+          "hook_examples": [
+            "It's 7:40 on a Monday. This is my inbox before my Townie touched it.",
+            "Watch my Townie clear my inbox. No edits."
+          ]
+        }
+      }
+    },
+    {
+      "id": "sales",
+      "label": "head of sales or account exec",
+      "track": "operator",
+      "who": "Quota-carrying AE or head of sales at a small or mid-size company, 28-50. Lives in calls, follow-ups and the CRM. Seen in the sweep: thelukeross, charlottelloydsales.",
+      "angles": {
+        "story": {
+          "title": "the follow-up i would have missed",
+          "prompt": "Film: front camera in the parked car or at your desk right after a real call. Line one: the deal you lost or the follow-ups you used to batch on Fridays, with the real number. Show: a phone screen recording of the follow-up your Townie drafted after the call and the CRM note it wrote. Blur the prospect's name, company and deal value.",
+          "hook_examples": [
+            "I lost a deal last year because my follow-up went out on day four.",
+            "Friday afternoons used to be follow-up afternoons. [N] emails, every single week.",
+            "My pipeline had [N] deals with no next step. I found out on the forecast call."
+          ]
+        },
+        "hire": {
+          "title": "my deal desk",
+          "prompt": "Film: talking head, then screen. Line one: who's on your sales pod and which one isn't a person. Show: your Townie by name or title, its one job (post-call follow-ups or CRM notes), and the real draft or note it produced today.",
+          "hook_examples": [
+            "Meet the teammate who writes my CRM notes before I've hung up.",
+            "My best teammate never misses a next step. She's a Townie."
+          ]
+        },
+        "receipt": {
+          "title": "thirty seconds after the call",
+          "prompt": "Film: one plain phone screen recording. Start on the call ending, then open email and the CRM. Line one, as a text bar: 'call ends, watch my inbox'. Show: the follow-up draft and the CRM note appearing, with real timestamps visible. Redact the prospect.",
+          "hook_examples": [
+            "Call ends. Watch what's in my inbox before I've stood up.",
+            "Here's every follow-up my Townie drafted this week. I sent them all, after I read them."
+          ]
+        }
+      }
+    },
+    {
+      "id": "revops",
+      "label": "revops or ops lead",
+      "track": "operator",
+      "who": "RevOps, BizOps or head of operations, 30-55. Gets asked 'where does this stand?' all day in Slack. Seen in the sweep: adryennehearne, opswithdarci, btanlife.",
+      "angles": {
+        "story": {
+          "title": "the question i stopped answering",
+          "prompt": "Film: talking head at your desk, then a Slack screen recording. Line one: how many 'where are we on this?' pings you really got last week, or the request that sat unanswered. Show: a teammate's question in Slack and your Townie's answer in the thread, then the Monday brief it wrote. Blur channel names and teammates' names.",
+          "hook_examples": [
+            "I counted. I answered 'where does this stand?' [N] times last week.",
+            "On Friday our ops channel had [N] unanswered requests. Nobody was lazy. Everyone was busy."
+          ]
+        },
+        "hire": {
+          "title": "the teammate in every channel",
+          "prompt": "Film: talking head, then Slack. Line one: the size of your team and the one teammate everyone tags. Show: your Townie introduced by title (ops, handoffs, weekly status) and two real Slack answers it gave this week.",
+          "hook_examples": [
+            "The most-tagged member of our Slack isn't a person.",
+            "Meet the teammate who answers 'where are we on this?' so I don't have to."
+          ]
+        },
+        "receipt": {
+          "title": "the monday brief",
+          "prompt": "Film: no face needed. Screen record Monday's brief arriving and scroll it slowly. Line one, as a text bar: 'Monday 8am, one message'. Show: the deals or tasks with no next step, the owners (blurred), and one follow-up it queued.",
+          "hook_examples": [
+            "Monday, 8am. One message tells me which [N] deals have no next step.",
+            "This is the only report I read on Mondays. My Townie writes it."
+          ]
+        }
+      }
+    },
+    {
+      "id": "chief-of-staff",
+      "label": "chief of staff or ea",
+      "track": "operator",
+      "who": "Chief of staff or executive assistant, 28-50, running one or more executives' calendars and inboxes. Thin in the sweep, so recruit from Town users.",
+      "angles": {
+        "story": {
+          "title": "calendar tetris",
+          "prompt": "Film: talking head, then the scheduling thread on screen. Line one: the real thread that took too many emails, or the double booking that went wrong. Show: the thread your Townie handled, the invite it booked, and you approving it. Blur every attendee.",
+          "hook_examples": [
+            "This meeting took [N] emails across three time zones. I sent none of them.",
+            "Last month my exec had two meetings booked on top of each other. Here's why that doesn't happen now."
+          ]
+        },
+        "hire": {
+          "title": "two townies, one meeting",
+          "prompt": "Film: you and a colleague each record your own side. Line one: who you work for and who you work with. Show: your Townie and theirs settling a time between them, then the invite landing, then you approving it.",
+          "hook_examples": [
+            "My Townie and my exec's Townie found the time. I just approved it.",
+            "I support [N] executives. I have one teammate who never sleeps."
+          ]
+        },
+        "receipt": {
+          "title": "the brief before every meeting",
+          "prompt": "Film: no face needed. Screen record the meeting-prep briefs waiting at 7am and open one. Line one, as a text bar: 'today's meetings, one brief each'. Show: the brief layout with names and companies blurred.",
+          "hook_examples": [
+            "[N] meetings today. One page of prep for each, waiting at 7am.",
+            "My exec walked into every meeting prepared this week. I didn't write a single brief."
+          ]
+        }
+      }
+    },
+    {
+      "id": "agency-owner",
+      "label": "agency owner",
+      "track": "operator",
+      "who": "Agency or studio owner, 30-50, with many clients and one inbox. Seen in the sweep: abigail-clarke, agencymavericks, darbyirl_.",
+      "angles": {
+        "story": {
+          "title": "too many clients, one inbox",
+          "prompt": "Film: talking head at your desk, one take, then the drafts folder. Line one: your real client count and the moment it broke, such as a missed status update or a client who chased you. Show: the Friday client updates your Townie drafted and you sending one. Blur every client name.",
+          "hook_examples": [
+            "When I started my agency I answered every client email myself. At [N] clients that broke.",
+            "Every Friday I owe [N] clients a status email. Last month I missed three."
+          ]
+        },
+        "hire": {
+          "title": "my account manager",
+          "prompt": "Film: talking head, then the client thread. Line one: your team, and the account manager who isn't a person. Show: your Townie by title, its one job (client status updates or call recaps), and the real recap it posted after today's call.",
+          "hook_examples": [
+            "My account manager drafts every client's Friday update. She's a Townie.",
+            "We're a [N]-person agency. Our account manager doesn't take calls, but she writes every recap."
+          ]
+        },
+        "receipt": {
+          "title": "friday updates, drafted by noon",
+          "prompt": "Film: no face needed. Screen record the drafts folder at noon on Friday and open two drafts. Line one, as a text bar: 'Friday 12pm, every client update drafted'. Show: the drafts, with client names and figures blurred.",
+          "hook_examples": [
+            "It's Friday at noon. Every client update is drafted. Here's the folder.",
+            "My week runs on [N] tools, so I drew them an org chart. Town is the chief of staff."
+          ]
+        }
+      }
+    },
+    {
+      "id": "senior-exec",
+      "label": "senior exec, 45 and up",
+      "track": "operator",
+      "who": "Owner, partner or senior executive, 45-65. Not a creator and doesn't want to be one. Has an assistant or wishes they did. Plain phone, plain words, one take is fine.",
+      "angles": {
+        "story": {
+          "title": "what i never had an assistant for",
+          "prompt": "Film: lean your phone against a mug, front camera, one take; then use your phone's built-in screen recording. Line one: how long you've done this job and the chore that still eats your day. Show: one thing your Townie did for you this week, start to finish. Reshoots are normal; nobody gets it first time.",
+          "hook_examples": [
+            "I've run this business for [N] years. I've never had an assistant.",
+            "I still read every email before it goes out. I just don't write most of them anymore.",
+            "My calendar used to be the hardest part of my job. That's embarrassing to admit."
+          ]
+        },
+        "hire": {
+          "title": "the assistant i never hired",
+          "prompt": "Film: sitting at your desk, holding the phone so it shows the text thread. Line one: what you'd have hired someone for. Show: your Townie in your messages, the one job you gave it, and its reply. Just talk the way you'd explain it to a friend.",
+          "hook_examples": [
+            "I don't learn new software at my age. This one lives in my text messages.",
+            "This is my assistant. It has one job, and it's better at it than I was."
+          ]
+        },
+        "receipt": {
+          "title": "the ugly ninety seconds",
+          "prompt": "Film: no face, no editing. Start your phone's screen recording, text your Townie one real request, and let it run until the job is done. Line one, as a text bar (we can add it for you): the job in plain words. Show: the request, the reply and the booked result. Blur anyone else's name.",
+          "hook_examples": [
+            "Here's ninety seconds of my Townie booking a meeting. No edits.",
+            "I texted one sentence. Watch what came back."
+          ]
+        }
+      }
+    },
+    {
+      "id": "solo-consultant",
+      "label": "solo consultant or fractional exec",
+      "track": "operator",
+      "who": "Solo consultant or fractional CFO, COO or CMO, 35-60. Several clients, several calendars, no back office. Seen in the sweep: hesscj, opswithdarci, rananjay.ai.",
+      "angles": {
+        "story": {
+          "title": "three clients, three calendars",
+          "prompt": "Film: talking head, then your calendars side by side on screen. Line one: the double booking or the hours of admin you couldn't bill. Show: your Townie lining up the week across calendars and the client prep it sent you. Blur client names.",
+          "hook_examples": [
+            "I double-booked a client call in March. With [N] calendars it was only a matter of time.",
+            "I bill by the hour. I was spending [N] of them every week on scheduling."
+          ]
+        },
+        "hire": {
+          "title": "my back office of one",
+          "prompt": "Film: talking head at your desk. Line one: you're a one-person firm. Show: your Townie by title, its one job (scheduling across clients or follow-ups), and today's real output. Say out loud what you still approve.",
+          "hook_examples": [
+            "I'm a one-person firm. My back office is a Townie.",
+            "Nothing goes out without my OK. But I haven't written a scheduling email since [month]."
+          ]
+        },
+        "receipt": {
+          "title": "who reports to my townie",
+          "prompt": "Film: draw your real tool stack as an org chart on paper or a whiteboard, phone overhead. Line one: how many tools run your practice. Show: Town in the chief of staff box, one job per box underneath, then a 10-second screen clip of the Townie doing one of them.",
+          "hook_examples": [
+            "I run my practice on [N] tools, so I drew them an org chart.",
+            "Every consultant needs a chief of staff. Here's mine, on a napkin."
+          ]
+        }
+      }
+    },
+    {
+      "id": "genz-family",
+      "label": "gen z, filming a parent or boss",
+      "track": "genz",
+      "who": "Gen Z creator, 18-26, who films a parent, boss or older operator using their own real Townie. They're the star and the user; you're the camera and the editor. Get their OK on camera.",
+      "angles": {
+        "story": {
+          "title": "my dad's inbox",
+          "prompt": "Film: your parent or boss at their kitchen table or desk, talking to you behind the camera. Line one, theirs or yours: the real problem, such as their unread count or the client texts they answer at dinner. Show: their real inbox or texts (with their OK), the Townie's drafts, and their reaction. Blur their clients.",
+          "hook_examples": [
+            "My dad has had [N] unread emails since I was in high school.",
+            "My mom runs a cleaning company and answered every client text herself, at dinner, for years."
+          ]
+        },
+        "hire": {
+          "title": "i got my boss a chief of staff",
+          "prompt": "Film: over the shoulder, then their face. Line one: who they are and what they run. Show: them introducing their Townie by name or title and the one job it does, then the real output on their phone.",
+          "hook_examples": [
+            "My boss is 58 and his new assistant lives in his texts.",
+            "I set my mom up with a chief of staff. Here's what it did in week one."
+          ]
+        },
+        "receipt": {
+          "title": "watch him use it",
+          "prompt": "Film: a plain screen recording on their phone, or film the phone over their shoulder. Line one, as a text bar: what they asked for. Show: their one request and the Townie's reply, start to finish, no cuts.",
+          "hook_examples": [
+            "My dad asked his Townie to move his dentist appointment. Watch.",
+            "My mom texted one sentence to her Townie. Here's what came back."
+          ]
+        }
+      }
+    },
+    {
+      "id": "genz-intern",
+      "label": "gen z, day in my internship",
+      "track": "genz",
+      "who": "Intern or first-job coordinator, analyst or SDR, 19-25, filming a real workday. Get your manager's OK before you show any work screen.",
+      "angles": {
+        "story": {
+          "title": "day in my internship",
+          "prompt": "Film: five short clips across one real workday (commute, desk, meeting, lunch, 5pm). Line one: your real job and the part of it that's eating your day. Show: your Townie handling that part, such as scheduling for the team or drafting follow-ups, on your real screen.",
+          "hook_examples": [
+            "Day [N] of my internship and I've been asked to schedule [N] meetings.",
+            "I'm the intern who books everyone's calls. Here's how I'm still leaving at 5."
+          ]
+        },
+        "hire": {
+          "title": "my team's other intern",
+          "prompt": "Film: talking head at your desk, then screen. Line one: your team, and the 'intern' who isn't a person. Show: your Townie by name, its one job, and what it did for the team today.",
+          "hook_examples": [
+            "Our team has two interns. One of them is a Townie.",
+            "Meet my work bestie. It answers my manager's questions before I see them."
+          ]
+        },
+        "receipt": {
+          "title": "the 5pm handoff",
+          "prompt": "Film: screen recording at the end of the day. Line one, as a text bar: '5pm, the handoff'. Show: the end-of-day summary your Townie wrote for your manager, with names blurred.",
+          "hook_examples": [
+            "It's 5pm. Here's what my Townie sent my manager so I didn't have to.",
+            "Pov: the intern's inbox is at zero. Here's how."
+          ]
+        }
+      }
+    },
+    {
+      "id": "genz-productivity",
+      "label": "gen z productivity creator",
+      "track": "genz",
+      "who": "Gen Z productivity, study or desk-setup creator, 18-27. Already films app reviews. Must use Town on real work (a job, a club, a side business), never a demo account.",
+      "angles": {
+        "story": {
+          "title": "i stopped checking my inbox",
+          "prompt": "Film: talking head at your setup, then screen. Line one: the real number, such as how many times a day you checked email or the deadline you missed. Show: your Townie's morning brief and the drafts it queued.",
+          "hook_examples": [
+            "I checked my email [N] times a day. I counted.",
+            "I missed [N] deadlines this semester because they were buried in my inbox."
+          ]
+        },
+        "hire": {
+          "title": "the team behind my side business",
+          "prompt": "Film: talking head, then each Townie's thread. Line one: what you run and who helps. Show: up to three Townies, each with a name, one job and one real output.",
+          "hook_examples": [
+            "I run a side business between classes. These are my three coworkers.",
+            "Meet the chief of staff who runs my calendar so I can study."
+          ]
+        },
+        "receipt": {
+          "title": "my stack, as an org chart",
+          "prompt": "Film: draw your app stack as an org chart, or build it on screen. Line one: how many apps run your life. Show: Town in the chief of staff box, one job per app, then a 10-second clip of the Townie doing its job.",
+          "hook_examples": [
+            "My whole life runs on [N] apps, so I gave them an org chart.",
+            "Every app in my stack has one job. This one is the boss."
+          ]
+        }
+      }
+    }
+  ],
+  "global_rules": [
+    { "id": "g-1", "text": "Paid partnership label on, always, plus #TownPartner. Check: caption_draft contains #TownPartner or #ad. The platform's native label can't be seen in the video file, so the reviewer confirms it on the live post link before pay.", "severity": "must" },
+    { "id": "g-2", "text": "Your own real Townie on your own real screen (or the real account of the person you film, with their OK). No demo workspaces, mockups or staged inboxes. Check: frames show a live email, Slack, iMessage or text thread with real timestamps; no frame shows 'demo', 'sample' or a slide; the transcript speaks in the first person about real work.", "severity": "must" },
+    { "id": "g-3", "text": "One job per video (in 'meet my team', one job per Townie, three at most). Check: the transcript and frames centre on one Townie job: inbox triage, scheduling, follow-ups, meeting prep, answering teammates or CRM notes. Any other job appears only in passing.", "severity": "must" },
+    { "id": "g-4", "text": "Hook in the first 2 seconds. Check: the frames at 0-2s show you speaking or on-screen hook text, and the first transcript sentence is the hook, not a greeting ('hey guys', 'so', 'welcome back').", "severity": "must" },
+    { "id": "g-5", "text": "No fake numbers. Numbers in brackets in our examples are placeholders: say your real figure or leave the number out. Check: no '[N]' or bracketed placeholder appears in the transcript or on screen, and any number in the first sentence is either shown in a frame or flagged for you to confirm.", "severity": "must" },
+    { "id": "g-6", "text": "Captions on. Check: most frames where you're speaking show burned-in caption text that matches the transcript.", "severity": "must" },
+    { "id": "g-7", "text": "No competitor bashing by name. Talk about how you did it before, not about another product. Check: the transcript and on-screen text name no rival product or company in a negative way.", "severity": "must" },
+    { "id": "g-8", "text": "No private client data on screen. Check: no frame shows a readable third-party name, email address, phone number, deal value, candidate detail, calendar title or Slack channel name. Blurred is fine. The reviewer notes the second of anything readable.", "severity": "must" },
+    { "id": "g-9", "text": "Length window. Check: duration_sec sits inside the format's length_sec, and never over 120 seconds.", "severity": "must" },
+    { "id": "g-10", "text": "Only claims Town makes, in your own words. No AI voices or avatars, no 'it sends everything without me' unless you set that up, no 'it replaced my assistant', and don't read our example hooks word for word. Check: the transcript has none of these phrases and the voice matches the face on camera.", "severity": "should" }
+  ],
+  "house_styles": [
+    { "id": "film-frame", "name": "Town house style: film frame", "one_line": "A widescreen essay look: one locked take, a giant headline sitting behind your head, hard cuts, a slow steady push-in and one yellow hero word.", "fits": ["story"], "proprietary": true },
+    { "id": "case-file", "name": "Town house style: case file", "one_line": "Alarm-bell news look: receipts above your head from the first frame, bold white and red condensed caps that snap in, typed dossier sheets and rubber-stamp verdicts.", "fits": ["story", "receipt"], "proprietary": true },
+    { "id": "paper-world", "name": "Town house style: paper world", "one_line": "A small paper card above your head opens once into a flat cut-paper world: cream page, black silhouettes, one red hero, typewriter captions under a ground line.", "fits": ["story"], "proprietary": true },
+    { "id": "browser-split", "name": "Town house style: browser split", "one_line": "Your screen plays in a browser window up top while you sit in a rounded panel below, with one-word captions, big cream-yellow numbers and cursor clicks.", "fits": ["receipt", "hire"], "proprietary": true },
+    { "id": "kraft-desk", "name": "Town house style: kraft desk", "one_line": "Mixed-media paper collage: your face carries it while cut-out paper characters, stickers and highlighted receipts act the story out on a kraft desk, one text at a time.", "fits": ["story", "hire"], "proprietary": true },
+    { "id": "stack-cut", "name": "Town house style: stack cut", "one_line": "Fast punch-in talking head that cuts to full-screen cards on the spoken word: black cards with lime numbers counting up, grid cards, a message thread, small white captions.", "fits": ["receipt", "hire"], "proprietary": true },
+    { "id": "plain-cut", "name": "Town house style: plain cut", "one_line": "Tight jump cuts with every pause gone, bold white outlined captions on the chest, one or two hard punch-ins, no music and no graphics. The easiest look for a first video.", "fits": ["story", "receipt", "hire"], "proprietary": true },
+    { "id": "mood-board", "name": "Town house style: mood board", "one_line": "A soft mood-board wall: two to four pinned pictures behind you swap on each new point, a lowercase hook types on, butter-yellow captions, no zooms.", "fits": ["hire", "story"], "proprietary": true },
+    { "id": "explainer-paper", "name": "Town house style: explainer paper", "one_line": "Light-paper documentary explainer: real screenshots in windows with a slow push, red pen marks and a highlighter sweep on the key line, and one big number.", "fits": ["receipt", "story"], "proprietary": true },
+    { "id": "quiet-minimal", "name": "Town house style: quiet minimal", "one_line": "Premium minimal animation: stacked word captions, thin line drawings and one glowing graph, with plenty of quiet space around you.", "fits": ["story"], "proprietary": true },
+    { "id": "crayon", "name": "Town house style: crayon", "one_line": "Painted 2D animation: grainy gouache and crayon shapes with no outlines that gently boil, a drifting camera and hand-lettered caps.", "fits": ["story"], "proprietary": true },
+    { "id": "cartoon-card", "name": "Town house style: cartoon card", "one_line": "Cosy hand-drawn cartoon: a card above your head opens into a warm crayon world with blob buddies, one marigold hero, chunky lowercase captions and soft pops.", "fits": ["story", "hire"], "proprietary": true },
+    { "id": "group-chat", "name": "Town house style: group chat", "one_line": "Chatty talking head with hard cuts only, three-word white captions on the chest, a picture for every noun around your face, marker arrows and a blue highlight sweeping over real receipts.", "fits": ["hire", "receipt", "story"], "proprietary": true },
+    { "id": "one-word", "name": "Town house style: one word", "one_line": "One giant word on screen at a time, cut exactly on each spoken word and sitting behind you, with colour switching only on the words that matter.", "fits": ["story", "hire"], "proprietary": true },
+    { "id": "scroll", "name": "Town house style: scroll", "one_line": "A lamp-lit painted scroll: the story travels down a painted cloth with paper actors moving on twos and captions inked onto leaf cards one at a time.", "fits": ["story"], "proprietary": true },
+    { "id": "behind-the-head", "name": "Town house style: behind the head", "one_line": "Native-feeling captions at chest with no box, a hook in big black caps with one italic serif word set behind your head, an eased camera and bare receipts top-left.", "fits": ["story", "receipt", "hire"], "proprietary": true }
+  ]
+}

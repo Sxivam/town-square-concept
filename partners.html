@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@300;400;500&family=Inter:wght@400;450;500&family=Caveat:wght@500&display=swap"><link rel="stylesheet" href="assets/ts.css">
+<title>Partners · Town Square</title></head><body><div id="nav"></div>
+<main class="wrap" style="padding-block:36px 70px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between"><div><span class="slip">your room: <b>partners</b></span><h1 class="cap" id="hello"></h1></div><div data-illo="parade" style="flex:0 1 300px"></div></div>
+  <div class="grid g4" style="margin:18px 0 26px">
+    <div class="card quiet"><span class="label">teams started</span><div class="num" id="k-teams"></div></div>
+    <div class="card quiet"><span class="label">seats active this week</span><div class="num" id="k-seats"></div></div>
+    <div class="card quiet"><span class="label">teams converted</span><div class="num" id="k-conv"></div></div>
+    <div class="card hero-ring"><span class="label">your revenue share, year one</span><div class="num h" id="k-rev"></div><p class="small" style="margin:6px 0 0">20% of what converted teams pay</p></div>
+  </div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="t-teams">teams</button><button role="tab" aria-selected="false" aria-controls="t-perk">your perk</button><button role="tab" aria-selected="false" aria-controls="t-pack">starter pack</button><button role="tab" aria-selected="false" aria-controls="t-voice">talk about it</button><button role="tab" aria-selected="false" aria-controls="t-trust">security answers</button></div>
+
+  <div id="t-teams"><div class="grid g2" style="align-items:start">
+    <div class="card quiet" style="grid-column:1/-1"><h3>your teams</h3><div class="tw"><table id="teams"></table></div></div>
+    <div class="card"><h3>introduce a team</h3><form id="add"><div class="field"><label for="t-name">company</label><input id="t-name" required placeholder="Northwind Robotics"></div><div class="field"><label for="t-size">people</label><input id="t-size" type="number" min="2" max="500" value="12" required></div><div class="field"><label for="t-who">who should we talk to?</label><input id="t-who" required placeholder="chief of staff, ops lead"></div><button class="btn hero">send the invite</button></form><p class="small dim" style="margin:12px 0 0">We write to them only after you say go, and you are copied.</p></div>
+    <div class="card quiet"><h3>the path every team walks</h3><ol class="steps"><li><b>Invited.</b> Your perk link, your name on it.</li><li><b>Trial.</b> 60 days free. We run a 30 minute setup with them.</li><li><b>Active.</b> Half the seats ran a routine this week.</li><li><b>Converted.</b> They keep it at the partner price.</li></ol></div></div></div>
+  <div id="t-perk" hidden><div class="card hero-ring"><h3>the perk</h3><div class="grid g3"><div><div class="num h">60 days</div><p class="small">free for every team you introduce, all seats</p></div><div><div class="num h">30% off</div><p class="small">the Business plan for the first year after that</p></div><div><div class="num h">20%</div><p class="small">of their first year revenue comes back to you</p></div></div><p style="margin-top:14px">Your perk link:</p><div class="row"><code id="ref-link" style="background:var(--ground);padding:10px 14px;border-radius:12px;word-break:break-all"></code><button class="btn sm" onclick="TS.copy(this,document.getElementById('ref-link').textContent)">copy</button></div><p class="small dim" style="margin-top:12px">Proposed terms. The discount and share are placeholders for Town to set.</p></div></div>
+  <div id="t-pack" hidden><div class="grid g3">
+    <div class="card"><h3>the investor pack</h3><ul class="dots"><li>Flag portfolio follow ups waiting on you</li><li>Brief me before every founder call</li><li>Remind me before a company starts raising</li></ul></div>
+    <div class="card"><h3>the founder pack</h3><ul class="dots"><li>Draft the monthly investor update</li><li>Handle intros: who, why, when</li><li>Clear the inbox before 9am</li></ul></div>
+    <div class="card"><h3>the sales pack</h3><ul class="dots"><li>Turn call notes into next steps and a recap email</li><li>Keep the CRM current after every call</li><li>Prep the weekly pipeline review</li></ul></div>
+    <div class="card"><h3>the ea pack</h3><ul class="dots"><li>Book the call over email, move it when plans change</li><li>Protect focus blocks</li><li>Research who the boss is meeting</li></ul></div>
+    <div class="card quiet" style="grid-column:span 2;min-width:0"><h4>why packs</h4><p class="small">A team that installs a shared routine on day one is a team that is still there on day 60. Each pack is a set of Town routines your teams install in one tap and then tailor.</p></div></div></div>
+  <div id="t-voice" hidden><div class="grid g2"><div class="card"><h3>when a team sticks, say so</h3><p>The best post is one of your leaders describing what changed for a real team. We help with facts and numbers. The words stay yours.</p><ul class="dots hero"><li>"We gave our members an assistant. Here is what happened in 60 days."</li><li>"The tool our EAs actually kept."</li><li>"How our founders stopped dropping follow ups."</li></ul></div><div class="card quiet"><h3>together</h3><ul class="dots"><li>A session for your community: bring your inbox, leave with three routines</li><li>A short case study with one of your teams, with their sign-off</li><li>A seat for your community lead in our partner group</li></ul></div></div></div>
+  <div id="t-trust" hidden><div class="card quiet"><h3>the questions your teams will ask</h3><div class="tw"><table><tr><th>question</th><th>answer</th></tr><tr><td>Is it audited?</td><td>SOC 2 Type 2. Reports and the latest pen test are in Town's Trust Center.</td></tr><tr><td>Does it train on our data?</td><td>Off by default, and the model providers are set not to train on it either.</td></tr><tr><td>Can it send things on its own?</td><td>It can, depending on the mode. Admins can require a person's OK for any action, and the inbox only drafts.</td></tr><tr><td>Can we limit who connects what?</td><td>Admins can lock to the company domain and choose who connects tools.</td></tr><tr><td>What will it cost?</td><td>One bill, pooled credits, and a monthly cap you set.</td></tr></table></div><p class="small dim" style="margin-top:10px">From Town's public trust and business pages. Send teams to the Trust Center for the documents.</p></div></div>
+</main>
+<script src="assets/ts.js"></script><script src="assets/illos.js"></script>
+<script>
+(function(){
+  const s=TS.guard('partner'); if(!s) return; TS.portalNav(s);
+  document.getElementById('hello').innerHTML='your teams, <b>one view</b>';
+  let teams=TS.store('par-teams')||[{n:'Lumen Freight',p:24,a:19,st:'converted',d:'day 74'},{n:'Harbor Health',p:11,a:8,st:'active',d:'day 38'},{n:'Quill Analytics',p:40,a:13,st:'trial',d:'day 12'},{n:'Mesa Robotics',p:9,a:0,st:'invited',d:'sent 2 days ago'}];
+  function draw(){
+    const safe=x=>String(x).replace(/[<>&]/g,'');
+    document.getElementById('teams').innerHTML='<tr><th>team</th><th class="n">people</th><th class="n">active seats</th><th>stage</th><th>where</th></tr>'+teams.map(t=>`<tr><td><b>${safe(t.n)}</b></td><td class="n">${t.p}</td><td class="n">${t.a}</td><td><span class="st ${t.st==='converted'?'hot':t.st==='active'?'ok':t.st==='trial'?'wait':''}">${t.st}</span></td><td class="small dim">${safe(t.d)}</td></tr>`).join('');
+    const started=teams.filter(t=>t.st!=='invited'); const conv=teams.filter(t=>t.st==='converted');
+    document.getElementById('k-teams').textContent=started.length; document.getElementById('k-seats').textContent=teams.reduce((a,t)=>a+t.a,0); document.getElementById('k-conv').textContent=conv.length;
+    document.getElementById('k-rev').textContent=TS.money(conv.reduce((a,t)=>a+t.a*49*.7*12*.2,0));
+  }
+  document.getElementById('add').addEventListener('submit',e=>{ e.preventDefault(); teams.push({n:document.getElementById('t-name').value.trim(),p:+document.getElementById('t-size').value,a:0,st:'invited',d:'just now'}); TS.store('par-teams',teams); e.target.reset(); draw(); });
+  document.getElementById('ref-link').textContent=location.origin+'/join?as=partner&ref='+TS.code(s);
+  draw();
+})();
+</script></body></html>

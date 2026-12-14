@@ -1,0 +1,105 @@
+/* shared parts for the JDG journey: five ways in -> the UGC program -> the research */
+.lead{font-size:19px;line-height:1.5;max-width:62ch}
+
+/* the journey: three stops, shown on every page of the path */
+.journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:0 auto 26px;padding:0;list-style:none}
+.journey li{display:flex;align-items:center;gap:6px}
+.journey a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;letter-spacing:.02em;color:var(--ink-50);padding:6px 12px 6px 6px;border-radius:999px;border:1px solid transparent}
+.journey a:hover{color:var(--ink);background:var(--panel)}
+.journey a i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);font-size:12px;color:var(--ink-70)}
+.journey a[aria-current="page"]{color:var(--ink);background:var(--white);border-color:var(--line)}
+.journey a[aria-current="page"] i{background:var(--ink);border-color:var(--ink);color:#fff}
+.journey li+li::before{content:"";width:18px;height:1px;background:var(--line-2)}
+@media (max-width:520px){.journey li+li::before{width:8px}.journey a{padding-right:10px}}
+
+/* the step rail inside the program page */
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:15;margin-top:8px}
+.rail .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
+.rail .wrap::-webkit-scrollbar{display:none}
+.rail a{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;letter-spacing:.02em;color:var(--ink-70);background:var(--white);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.rail a b{font-family:var(--slab);font-weight:400;font-size:17px;line-height:1;color:var(--ink-50)}
+.rail a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rail a.on b{color:rgba(255,255,255,.7)}
+
+.step-k{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:450;letter-spacing:.02em;color:var(--ink-70);margin-bottom:16px}
+.step-k b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--slab);font-weight:400;font-size:15px}
+
+/* phases and checks */
+.phases{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px}
+@media (max-width:900px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.phases{grid-template-columns:minmax(0,1fr)}}
+.phase{display:flex;flex-direction:column;gap:10px}
+.phase h3,.phase p{margin:0}
+.phase .when{font-size:13px;color:var(--ink-50);letter-spacing:.02em}
+.phase.hot{background:#fbf1cf}
+.gates{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+@media (max-width:760px){.gates{grid-template-columns:minmax(0,1fr)}}
+.gate{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.gate i{flex:none;width:14px;height:14px;margin-top:6px;transform:rotate(45deg);border:1.5px solid var(--ink-50);border-radius:2px}
+.gate.hot i{background:var(--ink);border-color:var(--ink)}
+.gate b{display:block;color:var(--ink);font-weight:500}
+.gate p{margin:4px 0 0;font-size:15px}
+
+.todo{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:start;padding:16px 20px;background:var(--white);border:1px solid var(--line);border-radius:12px;color:var(--ink-70)}
+.todo li::before{content:"";width:18px;height:18px;margin-top:3px;border:1.5px solid var(--line-2);border-radius:5px}
+.todo b{color:var(--ink);font-weight:500}
+
+.note{margin-top:18px;padding:16px 20px;border-radius:12px;background:var(--panel);max-width:none}
+.note b{color:var(--ink)}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:28px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.kind{display:flex;flex-direction:column;gap:8px}
+.kind h3,.kind p{margin:0}
+.kind h3{font-size:20px}
+
+.stat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:24px}
+.stat .card{padding:22px}
+.stat .num{font-size:34px}
+.stat p{margin:6px 0 0;font-size:14px;letter-spacing:.02em}
+
+/* the weekly loop as a cycle */
+.cycle{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1000px){.cycle{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.cycle{grid-template-columns:minmax(0,1fr)}}
+.cycle li{position:relative;background:var(--panel);border-radius:12px;padding:20px;color:var(--ink-70);font-size:15px}
+.cycle li .d{display:block;font-size:13px;color:var(--ink-50);letter-spacing:.02em;margin-bottom:4px}
+.cycle li b{display:block;font-family:var(--slab);font-weight:400;font-size:21px;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+.cycle-back{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--ink-50)}
+.cycle-back::before{content:"↺";font-size:18px;color:var(--ink)}
+
+.tw{margin-top:22px}
+.tw table{min-width:560px}
+td:first-child{color:var(--ink)}
+tr.total td{font-weight:500;color:var(--ink)}
+
+/* the engine at day 90 */
+.engine{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:24px}
+.engine .card{background:var(--night);color:rgba(255,255,255,.9)}
+.engine .card .label{color:rgba(255,255,255,.55)}
+.engine .card .num{color:#fff!important}
+.engine .card p{color:rgba(255,255,255,.7);margin:6px 0 0;font-size:15px}
+
+/* next stop card at the bottom of each page */
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;text-decoration:none;background:var(--ink);color:#fff;border-radius:14px;padding:28px 30px;margin-top:8px}
+.next:hover{background:#2a2928}
+.next .k{display:block;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.6);margin-bottom:6px}
+.next h3{color:#fff;margin:0;font-size:clamp(24px,3vw,32px)}
+.next p{color:rgba(255,255,255,.7);margin:6px 0 0}
+.next .go{font-size:28px}
+@media (max-width:560px){.next{grid-template-columns:minmax(0,1fr)}.next .go{display:none}}
+
+/* teardown parts */
+.hooks{counter-reset:h;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.hooks li{counter-increment:h;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink-70)}
+.hooks li::before{content:counter(h,decimal-leading-zero);display:block;font-family:var(--slab);font-size:22px;line-height:1;color:var(--ink-50);margin-bottom:8px}
+.hooks .who{display:block;color:var(--ink);font-weight:500}
+.hooks .ang{font-size:13px;color:var(--ink-50)}
+.hooks q{display:block;margin-top:6px;color:var(--ink);quotes:"\201C" "\201D"}
+.fails{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:22px}
+.fails .card{padding:22px}
+.fails h3{font-size:20px;margin:0 0 6px}
+.fails p{margin:0}
+ol.take{padding-left:22px;margin:20px 0 0;display:grid;gap:12px;max-width:72ch}
+ol.take li{color:var(--ink-70);padding-left:4px}
+ol.take b{color:var(--ink);font-weight:500}

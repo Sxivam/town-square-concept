@@ -1,0 +1,488 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@300;400;500&family=Inter:wght@400;450;500&family=Caveat:wght@500&display=swap"><link rel="stylesheet" href="assets/ts.css">
+<title>Full plan · Town Square</title>
+<style>
+.lead{font-size:19px;line-height:1.5;max-width:60ch}
+.seg{display:flex;flex-direction:column;gap:12px}
+.seg h3,.seg p{margin:0}
+.seg .moment{font-size:17px;color:var(--ink)}
+.seg .chips{display:flex;flex-wrap:wrap;gap:6px}
+.seg .by{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-50)}
+.seg .by b{color:var(--ink);font-weight:450}
+.belief{display:flex;flex-direction:column;gap:14px}
+.belief h3{margin:0}
+.belief p{margin:0}
+.belief .ours{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}
+.belief .ours .label{margin-bottom:4px}
+.fix{display:grid;gap:18px;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.9fr);align-items:start;padding:26px 0;border-top:1px solid var(--line)}
+.fix:first-of-type{border-top:0}
+.fix h3{margin:0}
+.fix p{margin:0}
+.fix .n{font-family:var(--slab);font-size:15px;color:var(--ink-50);display:block;margin-bottom:6px}
+@media (max-width:820px){.fix{grid-template-columns:minmax(0,1fr);gap:10px}}
+.levers{display:grid;gap:20px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.levers>.lever{grid-column:span 2}.levers>.lever:nth-child(n+4){grid-column:span 3}
+@media (max-width:1080px){.levers{grid-template-columns:repeat(2,minmax(0,1fr))}.levers>.lever,.levers>.lever:nth-child(n+4){grid-column:auto}.levers>.lever:last-child{grid-column:1/-1}}
+@media (max-width:600px){.levers{grid-template-columns:minmax(0,1fr)}.levers>.lever:last-child{grid-column:auto}}
+.lever{display:flex;flex-direction:column;gap:16px;padding:28px}
+.lever .n{font-family:var(--slab);font-size:15px;color:var(--ink-50);letter-spacing:.04em}
+.lever h3{font-size:26px;margin:0}
+.lever p{margin:0;font-size:16px}
+.lever .who{color:var(--ink)}
+.lever .cost{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.lever .cost .num{font-size:34px}
+.lever .cost .num small{font-family:var(--sans);font-size:15px;color:var(--ink-50);letter-spacing:.01em;margin-left:6px}
+.lever .see{font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.lever .pay{font-size:14px;color:var(--ink-70);margin:6px 0 0}
+.lever.l1{background:#fbf1cf}.lever.l2{background:#e6eef8}.lever.l3{background:#fbeadc}.lever.l4{background:#e7efdc}.lever.l5{background:#efe8f7}
+.lever .cost .num.word{font-size:26px}
+.funnel{display:grid;gap:0}
+.funnel>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.funnel>div:first-child{border-top:0;padding-top:0}
+.funnel span{color:var(--ink-70)}
+.funnel b{font-family:var(--slab);font-weight:400;font-size:30px;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;margin-top:10px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.week{display:flex;flex-direction:column;gap:10px}
+.week h3,.week p{margin:0}
+.names{display:flex;flex-direction:column;gap:12px}
+.names h3,.names p{margin:0}
+.names ul{margin:0}
+.phase{display:flex;flex-direction:column;gap:12px}
+.phase h3,.phase p{margin:0}
+.phase .target{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.total td{font-weight:500;color:var(--ink)}
+.tiers{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 6px;font-size:14px;color:var(--ink-70)}
+.tier{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:12px;font-weight:500;color:var(--ink);margin-right:4px}
+.tier.tA{background:#e2ecd5}.tier.tB{background:#f8ecc4}.tier.tC{background:#eeeee9;color:var(--ink-50)}
+.rlever{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:16px}
+.rhead .n{font-family:var(--slab);font-size:15px;color:var(--ink-50)}
+.rhead h3{margin:0;font-size:26px}
+.rhead .count{font-size:14px;color:var(--ink-50)}
+.pick{display:flex;flex-direction:column;gap:8px;padding:22px}
+.pick h4{margin:0;font-size:18px}
+.pick p{margin:0;font-size:15px}
+.pick .where{font-size:13px;color:var(--ink-50)}
+.pick .flag{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-70)}
+.pick a,.rt a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.more{margin-top:16px}
+.more summary{cursor:pointer;font-size:15px;color:var(--ink);padding:8px 0;list-style-position:inside}
+.rt{min-width:760px;font-size:14px}
+.rt td:nth-child(2){min-width:170px}
+.rt .sm{font-size:12px;color:var(--ink-50)}
+.hold{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.hold p{margin:0}
+</style></head><body>
+<div class="concept">concept by Shivam Meet. not an official Town site.</div>
+<div class="nav"><div class="wrap"><a class="brand" href="./">town <i>square</i></a>
+<div class="links"><a href="#who">who</a><a href="#believe">thesis</a><a href="#fixes">problems</a><a href="#prongs">five levers</a><a href="#power">power users</a><a href="#research">the research</a><a href="#week">the week</a><a href="#count">what we count</a><a href="#days">90 days</a><a href="ugc-program">ugc program</a><a class="btn sm hero" href="./">short version</a></div></div></div>
+
+<header class="wrap" style="padding-block:64px 28px">
+  <span class="slip">the full plan for <b>town</b></span>
+  <h1 class="big">users are the media</h1>
+  <p>Town is an AI assistant that lives in your email and calendar and helps you do better work. The best people to show that are the people already doing it.</p>
+  <div class="row" style="margin-top:24px"><a class="btn hero" href="#who">read the plan</a><a class="btn ghost" href="./">the short version</a></div>
+</header>
+
+<section id="who"><div class="wrap">
+  <span class="slip">who it's <b>for</b></span>
+  <h2 class="cap">normal folks, not ai people</h2>
+  <p class="lead">Town's next users are not technical. For most of them a Townie is the first AI that does real work without a prompt: their way in to using AI for everything.</p>
+  <div class="grid g3" style="margin-top:28px">
+    <article class="card seg">
+      <h3>mid-market sales</h3>
+      <p class="moment">The demo ends, and the follow-up deck and the CRM note are already drafted.</p>
+      <div class="chips"><span class="chip">Post-Demo Follow-Up Deck</span><span class="chip">Stalled Deal Re-Engagement</span><span class="chip">End-of-Day CRM Update Draft</span></div>
+      <p class="by">shown by <b>power users</b> and <b>sales communities</b></p>
+    </article>
+    <article class="card seg">
+      <h3>recruiters</h3>
+      <p class="moment">Every candidate gets a warm follow-up before they reach their car.</p>
+      <div class="chips"><span class="chip">Post-Interview Candidate Follow-Up</span><span class="chip">Candidate Reply Assessment</span><span class="chip">Hiring Manager Weekly Update Draft</span></div>
+      <p class="by">shown by <b>power users</b>, <b>big creators</b> and <b>recruiter newsletters</b></p>
+    </article>
+    <article class="card seg">
+      <h3>electricians and plumbers</h3>
+      <p class="moment">Five messages need you, out of 140. Read them in the truck.</p>
+      <div class="chips"><span class="chip">Needs-a-Reply Daily Digest</span><span class="chip">Proposal Follow-Up Cadence</span><span class="chip">Overdue Invoice Collections</span><span class="chip">Monthly Mileage Report</span></div>
+      <p class="by">shown by <b>UGC creators</b> and <b>trades networks</b></p>
+    </article>
+    <article class="card seg">
+      <h3>medical schedulers</h3>
+      <p class="moment">The rep visit and the staff meeting clash, and the reschedule drafts are waiting for one tap.</p>
+      <div class="chips"><span class="chip">Calendar Conflict Reschedule Drafts</span><span class="chip">Daily Calendar Health Audit</span><span class="chip">Meeting Slip Alert</span></div>
+      <p class="by">shown by <b>UGC creators</b>. We film staff and vendor email only.</p>
+    </article>
+    <article class="card seg">
+      <h3>restaurants</h3>
+      <p class="moment">Private-event and catering inquiries never sit unanswered over a busy weekend.</p>
+      <div class="chips"><span class="chip">Needs-a-Reply Daily Digest</span><span class="chip">Event Coordination Tracker</span><span class="chip">Overdue Invoice Collections</span></div>
+      <p class="by">shown by <b>UGC creators</b> and <b>local owner groups</b></p>
+    </article>
+    <article class="card seg">
+      <h3>everyone else who isn't technical</h3>
+      <p class="moment">A morning brief that ranks the day, with no prompt written.</p>
+      <div class="chips"><span class="chip">Morning Briefing</span><span class="chip">Week-Ahead Plan</span><span class="chip">Weekly Promise Sweep</span></div>
+      <p class="by">shown by <b>power users</b>, every day</p>
+    </article>
+  </div>
+  <p class="small dim" style="margin-top:20px">Trades, medical offices and restaurants will need a few routines Town doesn't have yet: quotes and deposits, no-show backfill, booking by text. The content will show where.</p>
+</div></section>
+
+<section id="believe"><div class="wrap">
+  <span class="slip">what we <b>believe</b></span>
+  <h2 class="cap">most creator marketing is vanity</h2>
+  <div class="grid g3" style="margin-top:24px">
+    <article class="card belief">
+      <h3>most ugc is vanity</h3>
+      <p>Hired faces read scripts about products they've never opened. The views go up. Nobody buys.</p>
+      <p class="ours"><span class="label">ours</span>People filming a real Townie doing their real work: power users first, and UGC creators who set Town up before they film.</p>
+    </article>
+    <article class="card belief">
+      <h3>most influencer deals are vanity</h3>
+      <p>One big name, one post, one spike, then nothing. The audience is rarely the buyer.</p>
+      <p class="ours"><span class="label">ours</span>A steady monthly retainer, and more when a post takes off. Big names only where their audience is the buyer.</p>
+    </article>
+    <article class="card belief">
+      <h3>most creator programs are transactional</h3>
+      <p>A brief, a payment, a goodbye. Nobody owns anything, so nobody stays.</p>
+      <p class="ours"><span class="label">ours</span>Power users earn more as their videos earn more ad spend, and belong to a group that ships with Town.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="fixes"><div class="wrap">
+  <span class="slip">four problems, <b>four fixes</b></span>
+  <h2 class="cap">what's broken in distribution, and our answer</h2>
+  <div style="margin-top:18px">
+    <div class="fix">
+      <div><span class="n">01</span><h3>vanity metrics</h3></div>
+      <p>We count paying users, not views. Every link starts a 7-day trial, and the number that matters is who pays when it ends. Community members count when they pay. Power users earn more when their videos win, because they share in the ad spend behind them.</p>
+      <p class="small dim">we'll know by: day-7 trial-to-paid, per creator and per routine</p>
+    </div>
+    <div class="fix">
+      <div><span class="n">02</span><h3>ad saturation</h3></div>
+      <p>We don't make ads that look like ads. Plain phone recordings of a real inbox, posted under the user's own name. Partners reach people inside their communities, where ads don't.</p>
+      <p class="small dim">we'll know by: cost per paying user below today's CAC</p>
+    </div>
+    <div class="fix">
+      <div><span class="n">03</span><h3>inauthenticity</h3></div>
+      <p>Real output from a real Townie, never a script. Just three prompts. Every paid post is labelled. On screen, the Townie drafts and the person decides.</p>
+      <p class="small dim">we'll know by: no claim we can't show in the creator's own workspace</p>
+    </div>
+    <div class="fix">
+      <div><span class="n">04</span><h3>no community</h3></div>
+      <p>Creators join a group with a weekly call. They get first look at every Monday ship, a leaderboard of what worked, and a story on town.com. Partners bring the rooms they already run.</p>
+      <p class="small dim">we'll know by: creators still filming in month 3, and creators bringing in other creators</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="prongs"><div class="wrap">
+  <span class="slip">five <b>levers</b></span>
+  <h2 class="cap">five ways in, one engine</h2>
+  <p class="lead">Every video shows one segment, one routine and one before-and-after. In-house content finds what lands. Power users and UGC creators scale it. Big creators take it to large audiences, and communities take it to whole teams.</p>
+  <div class="levers" style="margin-top:28px">
+    <article class="card lever l1">
+      <span class="n">01</span><h3>power users</h3>
+      <p class="who">Town's top 250 users, made creators.</p>
+      <p>They film how they use Town. We edit it and run it as ads under their name.</p>
+      <div class="cost"><span class="label">pay</span><div class="num">$100<small>an assignment</small></div><p class="pay">Plus 10% of the ad spend behind their videos.</p></div>
+    </article>
+    <article class="card lever l2">
+      <span class="n">02</span><h3>ugc creators</h3>
+      <p class="who">Everyday creators and working operators, including trades, restaurants and medical offices, where Town has few users yet.</p>
+      <p>Plain videos of one routine each, made in volume to test hooks.</p>
+      <div class="cost"><span class="label">pay</span><div class="num">$15–30<small>a video</small></div><p class="pay">10 to 15 videos per creator.</p></div>
+      <a class="see" href="#r-ugc">see the 28 researched names</a>
+    </article>
+    <article class="card lever l3">
+      <span class="n">03</span><h3>big creators</h3>
+      <p class="who">Influencers whose audience is Town's buyer: knowledge workers, sales, operators, assistants.</p>
+      <p>The same faces talk about Town every month.</p>
+      <div class="cost"><span class="label">pay</span><div class="num">$1,000–1,500<small>a month</small></div><p class="pay">A retainer for 2 to 3 deliverables a month, plus variable pay when a post goes viral.</p></div>
+      <a class="see" href="#r-influencers">see the 22 researched names</a>
+    </article>
+    <article class="card lever l4">
+      <span class="n">04</span><h3>communities</h3>
+      <p class="who">Communities, VC funds and newsletters that already gather our buyers: sales, recruiting, EAs, trades.</p>
+      <p>They offer Town to members, with a live "set up your first 3 routines" session.</p>
+      <div class="cost"><span class="label">terms</span><div class="num word">per partner</div><p class="pay">Set with each partnership.</p></div>
+      <a class="see" href="#r-communities">see the 29 researched names</a>
+    </article>
+    <article class="card lever l5">
+      <span class="n">05</span><h3>in-house</h3>
+      <p class="who">Everyone at Town. Every person on the team becomes a content creator.</p>
+      <p>JDG reads his Townie on camera each week. Builders show the routine they made. Every Monday, the person who shipped it shows what shipped. The team also cuts the customer stories already on town.com.</p>
+      <div class="cost"><span class="label">pay</span><div class="num">$0<small>cash</small></div><p class="pay">Part of the job.</p></div>
+      <a class="see" href="#r-inhouse">see the 16 researched names</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="power"><div class="wrap">
+  <div class="row il-row"><div style="flex:1 1 360px"><span class="slip">the core <b>bet</b></span><h2 class="cap">250 power users, made power creators</h2></div><div data-illo="desk" style="flex:0 1 380px"></div></div>
+  <p class="lead">The best demo of a product is someone who can't work without it. For most of them, this would be their first paid brand partnership.</p>
+  <div class="two">
+    <div class="card quiet">
+      <span class="label">the funnel, planning assumptions</span>
+      <div class="funnel" style="margin-top:10px">
+        <div><span>invited</span><b>250</b></div>
+        <div><span>reply</span><b>75–100</b></div>
+        <div><span>finish a first assignment</span><b>40–50</b></div>
+        <div><span>film every month, 2–3 assignments each</span><b>30–40</b></div>
+        <div><span>edited ads a month, by month 3</span><b>250+</b></div>
+      </div>
+    </div>
+    <div>
+      <ol class="steps">
+        <li><b>Pick.</b> Rank by routines run, days active and seats added, then mix the segments. Mostly operators, not founders.</li>
+        <li><b>Invite.</b> A personal note from JDG: "You're one of our top 250 users."</li>
+        <li><b>Assign.</b> Three prompts: "This month my Townie did…", "Before Town I used to…", "The routine I'd tell a friend about is…"</li>
+        <li><b>Film.</b> Fifteen minutes on a phone: their face, then their screen.</li>
+        <li><b>We edit.</b> Several cuts per assignment, names blurred, run as partnership ads under their handle.</li>
+        <li><b>Pay on Fridays.</b> $100 an assignment, plus 10% of the ad spend behind their videos. Every week, never late.</li>
+      </ol>
+      <div class="card" style="margin-top:18px">
+        <h4>what they get</h4>
+        <ul class="dots" style="margin:0">
+          <li>Their first paid brand partnership, labelled as one</li>
+          <li>A "Town creator" badge and a payout dashboard, once the creator platform ships</li>
+          <li>A story on town.com and early access to every Monday ship</li>
+          <li>The creators group: a weekly call, and a say in what Town builds</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <div class="row il-row"><div style="flex:1 1 360px"><span class="slip">the <b>research</b></span><h2 class="cap">who we'd call, lever by lever</h2></div><div data-illo="parade" style="flex:0 1 380px"></div></div>
+  <p class="lead">Beyond the 250 power users, we built shortlists for the other four levers: 79 outside creators and communities, plus 16 in-house voices, channels and customer stories. Each is tiered, and most were re-checked against public posts for activity, fit and competitor ties. Rows that weren't re-checked say so. A few people fit more than one lever and are listed under each.</p>
+  <div class="tiers"><span><span class="tier tA">A</span> call first</span><span><span class="tier tB">B</span> worth a test, after the checks noted</span><span><span class="tier tC">C</span> hold: a competitor deal, gone quiet, or not verified</span></div>
+  <p class="small dim">Power users (lever 01) come from Town's own usage data, so they aren't on an outside list. Nobody here has been contacted, and we ask every name about competitor deals before signing.</p>
+
+  <div class="rlever" id="r-ugc">
+    <div class="rhead"><span class="n">02</span><h3>ugc creators</h3><span class="count">28 names · 3 A · 8 B · 17 C</span></div>
+    <div class="grid g3 picks">
+      <article class="card quiet pick"><h4><a href="https://www.instagram.com/adryennehearne/" target="_blank" rel="noopener">Adryenne Hearne</a></h4><p class="where">Instagram, reach not confirmed · Orangetheory multi-studio owner doing chief-of-staff work</p><p>Top-scoring operator. She already films herself chasing requests and summarising ops for leadership.</p><p class="flag">Likely part of a paid Viktor wave (inferred). Check exclusivity. US unconfirmed.</p></article>
+      <article class="card quiet pick"><h4><a href="https://www.instagram.com/opswithdarci/" target="_blank" rel="noopener">Darci</a></h4><p class="where">Instagram, reach not confirmed · Ops and systems consultant to small-business owners</p><p>Films her own systems for owners who cannot hire yet, the buyer for one seat.</p><p class="flag">Viktor post Nov 8, unlabelled but reads like a promo (inferred). US unconfirmed.</p></article>
+      <article class="card quiet pick"><h4><a href="https://www.instagram.com/thejoefoxx/" target="_blank" rel="noopener">Joe Foxx</a></h4><p class="where">Instagram, very low reach · California realtor</p><p>Working realtor who already films listing-appointment prep. Only row with US base confirmed.</p><p class="flag">One unpaid Viktor post. Low risk.</p></article>
+    </div>
+    <details class="more"><summary>see the other 25: tier B and C</summary>
+      <div class="tw"><table class="rt">
+        <thead><tr><th>tier</th><th>name</th><th>who they reach</th><th>why they fit</th><th>watch out for</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.tiktok.com/@bookkeeper_finepoints" target="_blank" rel="noopener">Morgan, FinePoints Bookkeeping</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Part-time, home-based bookkeeper and mom</td><td>Real working bookkeeper with an ongoing day-in-the-life series and an on-camera habit.</td><td>TikTok activity unconfirmed. Part of her audience are aspiring bookkeepers.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.linkedin.com/in/kevin-meyer-2931b9b1/" target="_blank" rel="noopener">Kevin Meyer</a></b><br><span class="sm">LinkedIn, 66 reactions on post</span></td><td>Brand-protection sales rep</td><td>Working seller showing account alerts and follow-up, which match Town&#x27;s flag-and-chase jobs.</td><td>Paid Viktor partnership post, about Nov 14.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.linkedin.com/in/joifulrecruiter/" target="_blank" rel="noopener">Joi, The Joiful Recruiter</a></b><br><span class="sm">LinkedIn, 32 reactions on post</span></td><td>Working recruiter, likely US (inferred)</td><td>Posted about triaging event follow-ups, a natural Town inbox use case.</td><td>Paid Viktor brand partner.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.linkedin.com/in/thelukeross/" target="_blank" rel="noopener">Luke Ross</a></b><br><span class="sm">LinkedIn, 28 reactions on post</span></td><td>Sales rep or account executive</td><td>Showed call prep, a core Town job. Low reach suits a per-video hire.</td><td>Paid Viktor brand partner.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.linkedin.com/in/fionacovington/" target="_blank" rel="noopener">Fiona Covington</a></b><br><span class="sm">LinkedIn, 11 reactions on post</span></td><td>Sales coach reaching AEs and SDRs</td><td>Turning call notes into next steps is a Town routine. But she coaches rather than sells.</td><td>Paid Viktor partner (#ViktorPartner), posted Nov 19.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.instagram.com/tylerhayek/" target="_blank" rel="noopener">Tyler Hayek</a></b><br><span class="sm">Instagram, very low engagement</span></td><td>Small-business owner with a partner (inferred)</td><td>Shows daily email, quotes, proposals, inbox cleanup and scheduling, which are Town&#x27;s exact jobs.</td><td>Organic unpaid Grok Bot user, loyal to a competitor. US unknown.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.tiktok.com/@hinzinsurance" target="_blank" rel="noopener">Andrew Hinz</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>State Farm agency owner in Vincennes, Indiana</td><td>Real US agency owner filming office days. Agency owners live on renewals and follow-ups.</td><td>State Farm social rules may block sponsored posts. Handle link inferred.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b>Jeremy Burrows</b><br><span class="sm">LinkedIn and podcast, reach unconfirmed</span></td><td>Long-time EA, podcast host and trainer</td><td>Trusted EA voice who frames AI as augmentation. Closer to an influencer than a UGC hire.</td><td>Reportedly EA at AI company Capacity (unconfirmed). Sells own training. URL unverified. Same person as The Leader Assistant (big creators A, communities A). Book him once.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@olivia.duvall" target="_blank" rel="noopener">Olivia DuVall</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Tech sales rep</td><td>Her day-in-the-life tech sales videos fit an end-of-day CRM demo.</td><td>Existence, activity and US base unverified. Search snippet only.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@becfic" target="_blank" rel="noopener">Becca</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Account executive</td><td>AE day-in-the-life covering calls, demos, CRM and meetings.</td><td>Unverified beyond one search snippet.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@ray.santkumar" target="_blank" rel="noopener">Ray Santkumar</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Remote tech recruiter</td><td>His work-from-home recruiter day maps to sourcing and hiring-manager update routines.</td><td>Name inferred. Identity and activity unconfirmed. May be under 30.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@krazy_kelly29" target="_blank" rel="noopener">Kelly</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Remote recruitment manager</td><td>Her routine video opens with email triage, a natural Town inbox demo.</td><td>Unverified beyond a search snippet.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@michaelcesaroni" target="_blank" rel="noopener">Michael Cesaroni</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>HVAC company owner</td><td>Strong fit if real. His day covers estimates, calls and customer service.</td><td>Existence unverified. Re-search found nothing beyond the original snippet.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@thompsonfamilyplumbing" target="_blank" rel="noopener">Thompson Family Plumbing</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Mom who leads a plumbing company</td><td>Strong fit if real, covering the office side of a trades business.</td><td>Existence unverified. Owner&#x27;s first name unconfirmed.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@therealcoritess" target="_blank" rel="noopener">Cori Tessier</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Realtor running a team</td><td>Runs a series on how she uses AI with her team, listings and lead follow-up.</td><td>Handle-to-name link unconfirmed. Loyal to Claude, sells AI kits. Last post about March.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@fromadmintoceo" target="_blank" rel="noopener">Mandy Emery</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>EA coach with 20+ years in admin</td><td>Reaches working EAs, but she now sells coaching rather than working as an EA.</td><td>Only video found is from 2023. Sells her own EA membership and templates.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.linkedin.com/in/nlcarter" target="_blank" rel="noopener">N. L. Carter</a></b><br><span class="sm">LinkedIn, reach not confirmed</span></td><td>Executive assistant</td><td>One snippet shows an EA describing her own AI workflow.</td><td>Profile, date and location unverified. Full name unconfirmed.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.linkedin.com/in/natalielennon/" target="_blank" rel="noopener">Natalie Lennon</a></b><br><span class="sm">LinkedIn, 91 reactions on post</span></td><td>Accountant who owns a small practice</td><td>Right persona with decent engagement. But she showed intake forms, not inbox work.</td><td>Stale since about July. 2 Viktor posts, referral link inferred.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.linkedin.com/in/annachernyshova1/" target="_blank" rel="noopener">Anna Chernyshova</a></b><br><span class="sm">LinkedIn, 964 reactions top post</span></td><td>Recruiter, audience mixes job seekers and recruiters</td><td>Active, and her recruiting follow-ups and debriefs sit close to Town&#x27;s jobs.</td><td>Retained paid Viktor partner, 4 posts Oct to Dec, likely under contract. US unknown.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.instagram.com/leadwithzoe/" target="_blank" rel="noopener">Zoe</a></b><br><span class="sm">Instagram, 1.5K likes on post</span></td><td>Cleaning company owner</td><td>Uses an assistant for her calendar, email drafts and sales bids, close to the SMB persona.</td><td>Paid Grok Bot partner (Sep 2026). Stale 94 days. US unknown.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@jessieyo03" target="_blank" rel="noopener">Jessie Yorke</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Professional who built her own AI chief of staff</td><td>Daily planning and weekly reviews map to Morning Briefing and Weekly Promise Sweep.</td><td>Name unconfirmed. Built on Claude Code, sells a guide. Reads as a tech insider.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@reileydoeshair" target="_blank" rel="noopener">Reiley</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Salon owner</td><td>Salon-owner day-in-the-life that mixes client work and admin.</td><td>Last post about March 2026 (estimated). Possibly under 30.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.instagram.com/rananjay.ai/" target="_blank" rel="noopener">Rananjay</a></b><br><span class="sm">Instagram, reach not confirmed</span></td><td>Consultant and solo business owner</td><td>Says nothing goes out without his approval on camera, which mirrors Town.</td><td>Unpaid Grok Bot user with an AI-branded handle. US unknown.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.linkedin.com/in/hesscj/" target="_blank" rel="noopener">Chris Hess</a></b><br><span class="sm">LinkedIn, 32 reactions on post</span></td><td>Operations consultant</td><td>Organic customer who filmed a video walkthrough of inbox-to-chat.</td><td>Organic Viktor customer, paid status unknown. Stale since about April.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.tiktok.com/@chrisallenhanna_" target="_blank" rel="noopener">Chris Allen Hanna</a></b><br><span class="sm">TikTok, reach not confirmed</span></td><td>Fractional CFO for small-business owners</td><td>Makes talking-head finance explainers aimed at business owners.</td><td>Recent activity unconfirmed. Only video found is from 2024.</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="rlever" id="r-influencers">
+    <div class="rhead"><span class="n">03</span><h3>big creators</h3><span class="count">22 names · 4 A · 13 B · 5 C</span></div>
+    <div class="grid g3 picks">
+      <article class="card quiet pick"><h4><a href="https://www.youtube.com/@JeffSu" target="_blank" rel="noopener">Jeff Su</a></h4><p class="where">YouTube, about 1.8-1.95M · Corporate knowledge workers on Google Workspace, some students</p><p>Former Googler teaching practical AI workflows to non-engineers. His partnerships page invites brands.</p><p class="flag">No assistant sponsor found. Recheck recent video descriptions.</p></article>
+      <article class="card quiet pick"><h4><a href="https://www.linkedin.com/in/outboundphd/" target="_blank" rel="noopener">Eric Nowoslawski</a></h4><p class="where">LinkedIn, reach not confirmed · Founders, sales and GTM operators</p><p>GTM operator who posts real cost and time receipts. Former Clay employee, a warm link.</p><p class="flag">Posted organically about Grok Bot in Dec 2026. Clay Expert agency owner.</p></article>
+      <article class="card quiet pick"><h4><a href="https://www.linkedin.com/in/iamcameronengland/" target="_blank" rel="noopener">Cameron England</a></h4><p class="where">Instagram 56.7K, YouTube 15.6K, LinkedIn not captured · Operators and SMB sales, marketing, ops</p><p>His organic Viktor vs Grok Bot post drew 1,252 reactions. Natural fit for comparisons.</p><p class="flag">Organic posts about both Viktor and Grok Bot. No paid label found.</p></article>
+      <article class="card quiet pick"><h4><a href="https://podcasts.apple.com/us/podcast/the-leader-assistant-podcast/id1458302887" target="_blank" rel="noopener">The Leader Assistant, Jeremy Burrows</a></h4><p class="where">Podcast, 1M+ downloads (self-reported) · Executive assistants and chiefs of staff</p><p>Top weekly podcast for assistants. He already covers AI workflows for EAs.</p><p class="flag">Reportedly an EA at AI company Capacity (unconfirmed), check it. Brief him on no job-replacement tone. Same person as The Leader Assistant under communities.</p></article>
+    </div>
+    <details class="more"><summary>see the other 18: tier B and C</summary>
+      <div class="tw"><table class="rt">
+        <thead><tr><th>tier</th><th>name</th><th>who they reach</th><th>why they fit</th><th>watch out for</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.youtube.com/@peteryangyt" target="_blank" rel="noopener">Peter Yang</a></b><br><span class="sm">YouTube, about 111-121K</span></td><td>PMs, product people and founders</td><td>Makes organic personal-agent tutorials. His X tutorial got 9.09M views. Tech-insider audience.</td><td>SpaceXAI supplied giveaway codes, a Grok Bot tie. Last video Sep 2026.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.youtube.com/@howiaipodcast" target="_blank" rel="noopener">Claire Vo, How I AI</a></b><br><span class="sm">YouTube and podcast, 131K unverified</span></td><td>Product, tech and professional audience</td><td>Tours her own agents and runs a personal-agent benchmark format Townie could enter.</td><td>Heavy organic Grok Bot user. Lenny network has Viktor and Cursor ties.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.youtube.com/@brockmesarich" target="_blank" rel="noopener">Brock Mesarich</a></b><br><span class="sm">YouTube, about 164K</span></td><td>Non-technical professionals and small-business owners</td><td>Channel aims squarely at Town&#x27;s mainstream target. Made a course and 11 Grok Bot videos.</td><td>8 paid-labelled Grok Bot videos logged. Check exclusivity before booking.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.instagram.com/douggrindstaff/" target="_blank" rel="noopener">Doug Grindstaff</a></b><br><span class="sm">Instagram, reach not confirmed</span></td><td>Operators and founders (inferred, unconfirmed)</td><td>His tool-stack post with a keyword-comment CTA drew 110 comments. Test before booking.</td><td>Organic Viktor user. Reach and audience unverified.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://podcasts.apple.com/us/podcast/id1341478446" target="_blank" rel="noopener">Tommy Mello, Home Service Expert</a></b><br><span class="sm">Podcast and YouTube, reach not confirmed</span></td><td>US trades and home-service business owners</td><td>Reaches trades owners, the hardest ICP segment. The show is active weekly.</td><td>Interviews home-service AI vendors, not assistant competitors. Also listed under communities.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.youtube.com/@danmartell" target="_blank" rel="noopener">Dan Martell</a></b><br><span class="sm">YouTube, about 3.17M</span></td><td>SMB founders and CEOs who delegate</td><td>Huge SMB-owner audience. Already teaches AI calendar audits and EA playbooks.</td><td>&#x27;The Assistant is Dead&#x27; tone clashes with no job-replacement rule. Canada-based.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.linkedin.com/in/samsalesli/" target="_blank" rel="noopener">Sam McKenna (#samsales)</a></b><br><span class="sm">LinkedIn, about 104-115K</span></td><td>US B2B sellers and sales leaders</td><td>Her &#x27;Show Me You Know Me&#x27; framework maps well to meeting prep and research briefs.</td><td>Activity in the last 60 days not confirmed.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.linkedin.com/in/morganjingram/" target="_blank" rel="noopener">Morgan J. Ingram</a></b><br><span class="sm">LinkedIn, about 167-194K</span></td><td>Mid-market AEs, SDRs and sales leaders</td><td>His message that reps sell only about 27% of the time is Town&#x27;s AE story.</td><td>Worked with Salesforce and Nooks. Ask for his current sponsor list.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.lennysnewsletter.com/" target="_blank" rel="noopener">Lenny Rachitsky</a></b><br><span class="sm">Newsletter, about 1.2M</span></td><td>PMs, founders and tech insiders</td><td>Big reach to early-adopter insiders, though not the mainstream wave.</td><td>Cursor sponsor, organic Viktor endorsement, 2 Grok Bot episodes. Warm with competitors.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.linkedin.com/in/alliekmiller/" target="_blank" rel="noopener">Allie K. Miller</a></b><br><span class="sm">LinkedIn, about 1.5M</span></td><td>Executives and enterprise business leaders</td><td>Top business-audience AI voice. Better for credibility than for direct trial-to-paid.</td><td>Advises many vendors. Ask for her full sponsor and advisory list.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.superhuman.ai/" target="_blank" rel="noopener">Zain Kahn, Superhuman AI</a></b><br><span class="sm">Newsletter, 1.5M+ self-reported</span></td><td>Broad professionals learning AI at work</td><td>High-volume top-of-funnel slot reaching a broad professional audience.</td><td>Name clashes with Superhuman Mail, a competitor. Activity not directly checked.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://ruben.substack.com/" target="_blank" rel="noopener">Ruben Hassid, How to AI</a></b><br><span class="sm">LinkedIn, about 800-850K</span></td><td>Non-technical professionals learning practical AI</td><td>Large mainstream-professional reach on LinkedIn plus a weekly newsletter.</td><td>Based outside the US, audience may skew non-US. Activity unconfirmed.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.youtube.com/@thekoerneroffice" target="_blank" rel="noopener">Chris Koerner, The Koerner Office</a></b><br><span class="sm">YouTube, about 612K</span></td><td>US side-hustlers and small-business owners</td><td>His SMB-owner audience is Town&#x27;s next wave.</td><td>Did a paid Viktor host-read on 31 Oct 2026. Ask about exclusivity.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.youtube.com/@simpletivity" target="_blank" rel="noopener">Scott Friesen, Simpletivity</a></b><br><span class="sm">YouTube, about 379-412K</span></td><td>Office professionals, managers and admins</td><td>Non-tech productivity audience, but recent activity is unconfirmed.</td><td>Viktor video, possibly paid (unverified). No dated 2026 upload found. Canada-based.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.youtube.com/@austin.marchese" target="_blank" rel="noopener">Austin Marchese</a></b><br><span class="sm">YouTube, 106K unverified</span></td><td>Business owners and creators learning AI tools</td><td>His comparison format suits an honest Townie vs X video.</td><td>Paid Granola label, an adjacent meeting-notes competitor. Nothing after Sep 2026.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.linkedin.com/in/charlottelloydsales/" target="_blank" rel="noopener">Charlotte Lloyd</a></b><br><span class="sm">LinkedIn, reach not confirmed</span></td><td>Solopreneurs, founders and B2B sellers</td><td>Strong use-case fit through her forgotten-pipeline story.</td><td>Possible undisclosed Viktor partner (inferred). Inactive since Jul 2026. Likely non-US.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://x.com/mediaking" target="_blank" rel="noopener">Matt Paulson, MarketBeat</a></b><br><span class="sm">X, reach not confirmed</span></td><td>US founders and SMB owner-operators</td><td>Organic power user who fits the founder and operator ICP well.</td><td>Organic Viktor customer. No posts since Apr 2026, about 8 months.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.youtube.com/@dannorrisfounder" target="_blank" rel="noopener">Dan Norris</a></b><br><span class="sm">YouTube, 978 subscribers</span></td><td>Founders and SMB owners</td><td>Strong fit but tiny reach. Useful only as reusable credibility content.</td><td>Organic Viktor essay. Last post Feb 2026. Likely Australia-based.</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="rlever" id="r-communities">
+    <div class="rhead"><span class="n">04</span><h3>communities</h3><span class="count">29 names · 9 A · 14 B · 6 C</span></div>
+    <div class="grid g3 picks">
+      <article class="card quiet pick"><h4><a href="https://joinpavilion.com/" target="_blank" rel="noopener">Pavilion, Sam Jacobs</a></h4><p class="where">Paid community plus podcast, 10,000+ members · Revenue leaders who buy seats for AE teams</p><p>Biggest paid home for mid-market sales leaders, with a formal sponsor program and workshops.</p><p class="flag">Unconfirmed: a Sam Jacobs appears on Fyxer&#x27;s org chart. Rule out first.</p></article>
+      <article class="card quiet pick"><h4><a href="https://revgenius.com/" target="_blank" rel="noopener">RevGenius, Jared Robin</a></h4><p class="where">Slack community, about 60K · Sales reps, AEs, SDRs, RevOps at B2B firms</p><p>Huge free IC audience who would start self-serve seats, with a public partner page.</p><p class="flag">Sponsor-funded, so expect other AI sales tools in the sponsor mix.</p></article>
+      <article class="card quiet pick"><h4><a href="https://www.30mpc.com/" target="_blank" rel="noopener">30 Minutes to President&#x27;s Club</a></h4><p class="where">Podcast and YouTube, reach not confirmed · AEs and frontline sales managers</p><p>Most trusted tactical AE show, with a Partner Resources slot that fits a Town template.</p></article>
+      <article class="card quiet pick"><h4><a href="https://www.linkedin.com/company/chiefofstaffnetwork" target="_blank" rel="noopener">Chief of Staff Network, Scott Amenta</a></h4><p class="where">Community and podcast, about 39.9K LinkedIn · Chiefs of staff at startups and mid-market</p><p>Dedicated home of the CoS role, active weekly, with city events that suit a workshop.</p></article>
+      <article class="card quiet pick"><h4><a href="https://www.asaporg.com/" target="_blank" rel="noopener">ASAP, American Society of Administrative Professionals</a></h4><p class="where">Association, 130,000+ members · Executive and admin assistants at mainstream companies</p><p>Largest US EA body, with a published sponsor menu and reach beyond tech.</p><p class="flag">Check the 2026-27 exhibitor list for Superhuman, Motion, Reclaim or Lindy.</p></article>
+      <article class="card quiet pick"><h4><a href="https://leaderassistant.com/" target="_blank" rel="noopener">The Leader Assistant, Jeremy Burrows</a></h4><p class="where">Weekly podcast, reach not confirmed · EAs and chiefs of staff in the US</p><p>Trusted weekly EA voice, already covering AI workflows for assistants.</p><p class="flag">Check which AI tools episode #404 names before pitching. Same person as the big-creator and UGC entries. Book him once.</p></article>
+      <article class="card quiet pick"><h4><a href="https://recruitingbrainfood.substack.com/" target="_blank" rel="noopener">Recruiting Brainfood, Hung Lee</a></h4><p class="where">Newsletter, 42,000+ subscribers · In-house, agency recruiters and TA leaders</p><p>Most read recruiting newsletter, takes sponsors, fits candidate follow-up routines.</p><p class="flag">UK-based with global audience, so confirm the US share.</p></article>
+      <article class="card quiet pick"><h4><a href="https://cjgustafson.substack.com/" target="_blank" rel="noopener">Mostly Metrics, CJ Gustafson</a></h4><p class="where">Newsletter and podcast, 71,000+ subscribers · CFOs and finance leads at SaaS firms</p><p>Go-to finance leader newsletter, where Town&#x27;s finance routines are a fresh story.</p></article>
+      <article class="card quiet pick"><h4><a href="https://network.firstround.com/" target="_blank" rel="noopener">First Round Capital platform</a></h4><p class="where">VC platform, thousands of founders · Portfolio founders, CoS and early ops hires</p><p>A portfolio perk plus workshop puts Town into hundreds of startups at once.</p><p class="flag">Platform contact not identified. Recent activity not re-verified.</p></article>
+    </div>
+    <details class="more"><summary>see the other 20: tier B and C</summary>
+      <div class="tw"><table class="rt">
+        <thead><tr><th>tier</th><th>name</th><th>who they reach</th><th>why they fit</th><th>watch out for</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.csa.org/" target="_blank" rel="noopener">Chief of Staff Association, Keziah Wonstolen</a></b><br><span class="sm">Association, members in 50+ countries</span></td><td>Senior CoS at large firms and government</td><td>Credentialed, high-trust CoS audience who shape exec-team tooling. Better for credibility than volume.</td><td>Not re-verified in the last pass.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://theeacampus.com/" target="_blank" rel="noopener">The EA Campus, Nicky Christmas</a></b><br><span class="sm">Newsletter, 30,000-40,000+ self-reported</span></td><td>EAs, PAs and admin professionals</td><td>Large EA newsletter that already covers new AI tools.</td><td>UK-based, mixed audience. Ask US share. Recent activity unconfirmed.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://recruitingdaily.com/" target="_blank" rel="noopener">RecruitingDaily, William Tincup</a></b><br><span class="sm">Media and podcasts, reach not confirmed</span></td><td>US recruiters, TA leaders, HR tech buyers</td><td>Its Use Case Podcast format fits Town&#x27;s recruiting routines exactly.</td><td>Pay-to-play vendor media, so paid reach, not endorsement.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.hustlefund.vc/angel-squad" target="_blank" rel="noopener">Hustle Fund Angel Squad, Brian Nichols</a></b><br><span class="sm">Angel community, 2,000-2,500+ members</span></td><td>Operator angels with day jobs, plus founders</td><td>Mix of mainstream operators and founders, suits a perk and deal-flow routine workshop.</td><td>Not re-verified in the last pass.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://eonetwork.org/about/partnership-opportunities/" target="_blank" rel="noopener">Entrepreneurs&#x27; Organization (EO)</a></b><br><span class="sm">Founder network, about 20,000 members</span></td><td>Owner-operators of mainstream businesses, plus their EAs</td><td>Mainstream non-tech owners at scale, with a formal partner program.</td><td>Member count from a secondary 2025 source. Not re-verified.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.vistage.com/" target="_blank" rel="noopener">Vistage</a></b><br><span class="sm">CEO peer groups, 45,000+ members</span></td><td>Small and mid-market CEOs and owners</td><td>Most mainstream SMB leader network in the US. Each CEO buys seats for team and EA.</td><td>Slow path. Not re-verified in the last pass.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://chief.com/" target="_blank" rel="noopener">Chief</a></b><br><span class="sm">Exec network, reach not confirmed</span></td><td>Senior executives whose EAs run their calendars</td><td>Exec buyers at mainstream companies, often employer-sponsored, fit a time-protection session.</td><td>Last hard count is from 2022. 2026 activity not confirmed.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.nexstarnetwork.com/" target="_blank" rel="noopener">Nexstar Network</a></b><br><span class="sm">Trades network, member count not published</span></td><td>Home-service trade owners and office managers</td><td>Vetted partner program inside top trades firms, with office inbox routines as the wedge.</td><td>No 2026 activity confirmed. Position away from ServiceTitan-style field software.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://podcasts.apple.com/us/podcast/id1341478446" target="_blank" rel="noopener">The Home Service Expert Podcast, Tommy Mello</a></b><br><span class="sm">Podcast and YouTube, reach not confirmed</span></td><td>Home-service owners and office staff</td><td>Biggest trades owner voice, reaching owners Town cannot reach through tech channels.</td><td>Already runs AI vendor content (Chiirp). Not re-verified. Also listed under big creators.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.gofractional.com/partnerships" target="_blank" rel="noopener">Go Fractional</a></b><br><span class="sm">Fractional exec network, figures conflict</span></td><td>Fractional CFOs, COOs, CMOs and sales leaders</td><td>Fractional execs juggle several clients and could also act as Town installers.</td><td>Size figures conflict. Check for any Viktor installer program.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.consultingsuccess.com/podcast" target="_blank" rel="noopener">Consulting Success, Michael Zipursky</a></b><br><span class="sm">Podcast, reach not confirmed</span></td><td>Independent consultants and boutique firm owners</td><td>Solo consultants buy their own tools and live in their inbox, an ideal prosumer seat.</td><td>No outside sponsors listed, so a slot may need negotiating.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.salesassembly.com/" target="_blank" rel="noopener">Sales Assembly</a></b><br><span class="sm">Company membership, 150+ member companies</span></td><td>Revenue teams at mid-market B2B companies</td><td>Membership is bought per company, so a workshop reaches whole revenue teams.</td><td>Leadership names unverified. Not re-verified in the last pass.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.thesalesblog.com/" target="_blank" rel="noopener">The Sales Blog, Anthony Iannarino</a></b><br><span class="sm">Newsletter, about 109,000 unverified</span></td><td>B2B salespeople and sales leaders</td><td>Broad mainstream B2B sales audience beyond SaaS, worth a test issue.</td><td>Subscriber figure from an aggregator. Not re-verified.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://www.sellbetter.xyz/" target="_blank" rel="noopener">Sell Better</a></b><br><span class="sm">Daily live show, 57,000+ third-party</span></td><td>SDRs, AEs and sales leaders at B2B firms</td><td>IC-heavy sales audience with a daily live format suited to a routine demo.</td><td>Crowded sponsor mix (Apollo, Gong, copy.ai). Possible John Barrows tie, unconfirmed.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://ccingmyea.vimcal.com/" target="_blank" rel="noopener">CCing my EA (Vimcal)</a></b><br><span class="sm">Weekly newsletter, reach not confirmed</span></td><td>EAs</td><td>Same EA audience, but it is a vendor&#x27;s own newsletter. Watch only.</td><td>Run by Vimcal, a competing calendar vendor. No recent activity confirmed.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://recops.substack.com/" target="_blank" rel="noopener">RecOps Collective, Jeremy Lyons</a></b><br><span class="sm">Community and newsletter, reach not confirmed</span></td><td>Recruiting ops and TA ops people</td><td>Small but high-leverage, since RecOps decides what recruiting teams adopt.</td><td>Last confirmed issue May 2026. Current activity unconfirmed.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://joinhampton.com/" target="_blank" rel="noopener">Hampton, Sam Parr and Joe Speiser</a></b><br><span class="sm">Founder community, 1,000+ self-reported</span></td><td>Founders and CEOs of $1M+ businesses</td><td>High-value decision makers who spread tools to teams. Watch only.</td><td>Public Viktor case study customer. Sam Parr&#x27;s show also tested Grok Bot.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://podcasts.apple.com/podcast/id1530427467" target="_blank" rel="noopener">Service Business Mastery, Tersh Blissett</a></b><br><span class="sm">Podcast, reach not confirmed</span></td><td>HVAC, plumbing, electrical owners and managers</td><td>Active trades show that already features AI agent topics.</td><td>Host co-founded an automation vendor. Recent activity unconfirmed.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://podcasts.apple.com/podcast/id964304361" target="_blank" rel="noopener">The Contractor Fight, Tom Reber</a></b><br><span class="sm">Facebook group, 18,000+ contractors</span></td><td>Trade contractor and small business owners</td><td>Large owner community where follow-up and collections routines match its message.</td><td>Last confirmed episodes May 2026. Current activity unconfirmed.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.mgma.com/" target="_blank" rel="noopener">MGMA, Medical Group Management Association</a></b><br><span class="sm">Association, 70,000+ members</span></td><td>Medical practice administrators and front-office managers</td><td>Only scaled channel to medical schedulers and practice ops.</td><td>HIPAA and PHI questions likely. Prepare a compliance answer first.</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="rlever" id="r-inhouse">
+    <div class="rhead"><span class="n">05</span><h3>in-house</h3><span class="count">16 names · 6 A · 7 B · 3 C</span></div>
+    <div class="grid g3 picks">
+      <article class="card quiet pick"><h4><a href="https://x.com/jgreze" target="_blank" rel="noopener">Jean-Denis Greze (JDG), co-founder and CEO</a></h4><p class="where">X, reach not confirmed · Founders, VCs, ops and finance leads</p><p>Ex-Plaid CTO whose posts beat Town&#x27;s own, with podcasts ready to cut into clips.</p><p class="flag">Last active about 25 Nov. Says social is hard, so keep formats low-effort.</p></article>
+      <article class="card quiet pick"><h4>Lisa Campbell, Head of Business</h4><p class="where">LinkedIn, reach not confirmed · Sales, BD, SMB and finance buyers</p><p>Closest staff voice to the mainstream buyer and already posts first-person Townie stories.</p><p class="flag">LinkedIn slug unconfirmed. Board member at IntuiCell, not a competitor.</p></article>
+      <article class="card quiet pick"><h4><a href="https://www.linkedin.com/company/town-com/" target="_blank" rel="noopener">Town company page</a></h4><p class="where">LinkedIn, about 13.5K · All work personas, strongest with founders</p><p>Most active owned channel. Staff and creator posts do as well as launches.</p></article>
+      <article class="card quiet pick"><h4><a href="https://town.com/stories/product-school" target="_blank" rel="noopener">Brennan Borgestad, Product School</a></h4><p class="where">Town stories and LinkedIn · Mid-market sales reps and AEs</p><p>Hard numbers like about 10 hours saved weekly, and he reviews everything before it sends.</p><p class="flag">LinkedIn slug unconfirmed.</p></article>
+      <article class="card quiet pick"><h4><a href="https://town.com/stories/will-reed" target="_blank" rel="noopener">Hannah Yeargan, Will Reed</a></h4><p class="where">Town stories, reach not confirmed · Recruiters and executive search firms</p><p>Market maps cut from 8 hours to about 30 minutes. She stopped working at night.</p></article>
+      <article class="card quiet pick"><h4><a href="https://town.com/stories/moravian-church" target="_blank" rel="noopener">Justin Rabbach, Moravian Church</a></h4><p class="where">Town stories, reach not confirmed · Non-tech nonprofit director, the mainstream buyer</p><p>Strongest proof Town works outside tech, and his Townie sends nothing without approval.</p></article>
+    </div>
+    <details class="more"><summary>see the other 10: tier B and C</summary>
+      <div class="tw"><table class="rt">
+        <thead><tr><th>tier</th><th>name</th><th>who they reach</th><th>why they fit</th><th>watch out for</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tier tB">B</span></td><td><b>Jean-Denis Greze, LinkedIn</b><br><span class="sm">LinkedIn, reach not confirmed</span></td><td>Finance leads, ops and AEs</td><td>Text plus one screenshot from him suits LinkedIn, where Town gets the most traction.</td><td>Profile slug is a guess and must be verified.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://theorg.com/org/town/org-chart/tony-vincent" target="_blank" rel="noopener">Tony Vincent, co-founder and CPO</a></b><br><span class="sm">No public social found</span></td><td>Design-minded prosumers</td><td>Owns the avatar system that drives virality. Natural host for Monday product demos.</td><td>No social activity confirmed.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b>Mike Lyngaas, product lead</b><br><span class="sm">LinkedIn, reach not confirmed</span></td><td>Chiefs of staff and team ops leads</td><td>In-house voice for Town for Business and the team growth story.</td><td>No personal profile URL found.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://x.com/TownAI" target="_blank" rel="noopener">Town on X</a></b><br><span class="sm">X, reach not confirmed</span></td><td>Tech and VC early adopters</td><td>Town&#x27;s official X account, linked from town.com, where Town launched.</td><td>Cadence and best posts not audited yet.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://town.com/stories/feria" target="_blank" rel="noopener">Alonso Bustamante, Feria</a></b><br><span class="sm">Town stories, reach not confirmed</span></td><td>Small-business acquirers and deal leads</td><td>His Townie screens broker deal lists. Feels like an extra analyst.</td><td>Lead with the analyst line, not a replacement hook.</td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://town.com/stories/proxi" target="_blank" rel="noopener">Chelsey Roney, Proxi</a></b><br><span class="sm">Town stories, reach not confirmed</span></td><td>Founders mixing work and family</td><td>Warm character story covering work, meals and birthdays. Good for Instagram.</td><td><span class="sm">none found</span></td></tr>
+          <tr><td><span class="tier tB">B</span></td><td><b><a href="https://town.com" target="_blank" rel="noopener">Tess Hokin, executive assistant</a></b><br><span class="sm">Town homepage, reach not confirmed</span></td><td>Executive assistants</td><td>The only EA voice on Town&#x27;s site and could be the first EA story.</td><td>Her company is not named. Confirm before outreach.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b><a href="https://www.linkedin.com/in/timdalrymple" target="_blank" rel="noopener">Tim Dalrymple, engineer</a></b><br><span class="sm">LinkedIn, reach not confirmed</span></td><td>Curious prosumers</td><td>Builds Townie memory and can explain in plain words how a Townie knows you.</td><td>Only a search snippet seen. Post date unconfirmed.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b>Town AI YouTube</b><br><span class="sm">YouTube, reach not confirmed</span></td><td>Trial users searching for how-tos</td><td>Could host routine walkthroughs for trial users if Town owns it.</td><td>Ownership unconfirmed. Not linked from town.com.</td></tr>
+          <tr><td><span class="tier tC">C</span></td><td><b>Town Instagram (no official account)</b><br><span class="sm">Instagram, reach not confirmed</span></td><td>Professionals, EAs, small-business owners</td><td>Character reels worked for Grok Bot here, and Town&#x27;s avatars suit it.</td><td>No official account found. Handle is a guess.</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+  <p class="small dim" style="margin-top:28px">Reach figures are public or self-reported and not all were re-checked. Some links could not be confirmed and are left off.</p>
+</div></section>
+
+<section id="week"><div class="wrap">
+  <span class="slip">the <b>week</b></span>
+  <h2 class="cap">it runs on monday ship</h2>
+  <div class="grid g4" style="margin-top:24px">
+    <div class="card week"><span class="label">monday</span><h3>ship it</h3><p>The changelog drops. The person who built it shows it. Creators get the prompt: "film this one."</p></div>
+    <div class="card week"><span class="label">tuesday to thursday</span><h3>film and test</h3><p>Takes come in and are checked within 48 hours for truth and privacy, not polish. The best go into paid tests.</p></div>
+    <div class="card week"><span class="label">friday</span><h3>pay and share</h3><p>Creators get paid. Everyone sees which routines drove trials, and which ones nobody has tried yet.</p></div>
+    <div class="card week"><span class="label">monthly</span><h3>widen</h3><p>One or two new communities go live. Tired ads are retired. New segments get their first operators.</p></div>
+  </div>
+</div></section>
+
+<section id="count"><div class="wrap">
+  <span class="slip">what we <b>count</b></span>
+  <h2 class="cap">paying users, not views</h2>
+  <div class="grid g2" style="margin-top:24px">
+    <div class="card quiet"><h3>we count</h3>
+      <ol class="steps" style="margin-top:14px">
+        <li><b>Trials</b> from creator links and partner pages</li>
+        <li><b>Day-7 trial-to-paid</b>, by lever, segment and routine</li>
+        <li><b>Cost per paying user</b>, against today's CAC</li>
+        <li><b>Seat spread</b>: new accounts that add a second seat within 60 days</li>
+        <li><b>Routine adoption</b>: whether new users turn on the routine they saw in week 1</li>
+      </ol>
+      <p class="small dim" style="margin:6px 0 0">We track views, followers and likes, but never optimise for them.</p>
+    </div>
+    <div class="card"><h3>when we stop</h3>
+      <ul class="dots" style="margin-top:14px">
+        <li><b>An ad</b> stops after $300 if it costs more than twice the target per paying user.</li>
+        <li><b>A big creator</b> keeps the retainer after two months only if their posts beat CAC.</li>
+        <li><b>A community</b> stays after 60 days with 10 or more active teams, or if its members convert better than average.</li>
+        <li><b>A routine</b> that three creators can't make convert goes back to product. It's an onboarding problem, not a content one.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="days"><div class="wrap">
+  <span class="slip">the first <b>90 days</b></span>
+  <h2 class="cap">prove it small, then pour</h2>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card phase"><span class="label">weeks 1–4</span><h3>set the table</h3>
+      <ul class="dots"><li>Rank the top 250 users and send JDG's invite</li><li>JDG and one builder film the first in-house videos</li><li>Sign the first UGC creators, 10 to 15 videos each, including trades, restaurants and medical</li><li>Pitch the first communities, with a live setup session</li><li>Everyone at Town films a first video</li></ul>
+      <p class="target">20 creators filming. First 50 ads live.</p></div>
+    <div class="card phase"><span class="label">weeks 5–8</span><h3>find the winners</h3>
+      <ul class="dots"><li>Paid tests across the top 10 routines</li><li>First big creators on retainer</li><li>First community sessions run</li><li>Day-45 review: keep, cut, double</li></ul>
+      <p class="target">40 creators. Cost per paying user measured for every segment.</p></div>
+    <div class="card phase"><span class="label">weeks 9–13</span><h3>pour on what works</h3>
+      <ul class="dots"><li>Spend moves to the winning creators and routines</li><li>Retainers kept only where they beat CAC</li><li>Five communities live</li><li>Gaps in the routine catalog handed to product</li></ul>
+      <p class="target">250+ ads a month. Cost per paying user below CAC.</p></div>
+  </div>
+
+  <h3 style="margin-top:48px">what the 90 days cost in creator fees</h3>
+  <div class="tw" style="margin-top:8px"><table>
+    <thead><tr><th>item</th><th>how many</th><th class="n">range</th></tr></thead>
+    <tbody>
+      <tr><td><b>power-user assignments</b></td><td>about 225 assignments × $100</td><td class="n">$22,500</td></tr>
+      <tr><td><b>power-user ad-spend share</b></td><td>10% of $30,000–60,000 test ad spend</td><td class="n">$3,000–6,000</td></tr>
+      <tr><td><b>ugc creators</b></td><td>15–20 creators × 10–15 videos × $15–30</td><td class="n">$2,250–9,000</td></tr>
+      <tr><td><b>big creator retainers</b></td><td>3–5 creators × $1,000–1,500 × 2 months</td><td class="n">$6,000–15,000</td></tr>
+      <tr><td><b>communities</b></td><td>terms set with each partner</td><td class="n">per partner</td></tr>
+      <tr><td><b>in-house</b></td><td>staff time</td><td class="n">$0</td></tr>
+      <tr class="total"><td>total</td><td></td><td class="n">about $34,000–53,000</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small dim" style="margin-top:12px">Not included: the ad spend itself (plan $30,000–60,000 for testing), viral pay for big creators, community terms and editing.</p>
+</div></section>
+
+<section style="padding-block:40px"><div class="wrap hold">
+  <p class="dim">The short version has the five levers and the break-even math.</p>
+  <div class="row"><a class="btn sm" href="./">five levers</a></div>
+</div></section>
+
+<footer><div class="wrap"><p>Concept by Shivam Meet. Town and Townie are names of Town.com, Inc. Not affiliated with or endorsed by Town. Every number here is a planning assumption. Routine names come from town.com/routines.</p></div></footer>
+<script src="assets/ts.js"></script><script src="assets/illos.js"></script>
+</body></html>
