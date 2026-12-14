@@ -7,15 +7,9 @@
       "operator": { "label": "Operators, sales, founders", "base_per_reel": 40, "min_reels_month": 4 }
     },
     "base_paid_when": "brief check passed and the reel is live with the paid-partnership label",
-    "cpm_milestones": [
-      { "views": 10000,   "bonus": 10 },
-      { "views": 50000,   "bonus": 40 },
-      { "views": 100000,  "bonus": 75 },
-      { "views": 250000,  "bonus": 150 },
-      { "views": 1000000, "bonus": 400 }
-    ],
-    "milestones_cumulative": true,
-    "milestone_window_days": 30,
+    "pay_per_1000_views": 2,
+    "max_paid_views": 1000000,
+    "view_window_days": 30,
     "ad_spend_share": 0.05,
     "ad_spend_note": "5% of what Town spends boosting or whitelisting that creator's reel, paid monthly for as long as the ad runs.",
     "referral_per_creator": 25,

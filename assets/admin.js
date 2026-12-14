@@ -63,15 +63,9 @@
 
   /* ---------- earnings math, straight from pay-config.ugc ---------- */
   function ugc(){ return (S.pay&&S.pay.ugc)||null; }
-  function milestonesFor(views){
+  function viewPay(views){
     const u=ugc(); if(!u) return 0;
-    const hit=(u.cpm_milestones||[]).filter(m=>(+views||0)>=m.views);
-    if(!hit.length) return 0;
-    return u.milestones_cumulative===false?Math.max(...hit.map(m=>m.bonus)):hit.reduce((a,m)=>a+m.bonus,0);
-  }
-  function nextMilestone(views){
-    const u=ugc(); if(!u) return null;
-    return (u.cpm_milestones||[]).slice().sort((a,b)=>a.views-b.views).find(m=>(+views||0)<m.views)||null;
+    return Math.round(Math.min(Math.max(+views||0,0),+u.max_paid_views||Infinity)/1000*(+u.pay_per_1000_views||0)*100)/100;
   }
   const subById=id=>S.subs.find(s=>s.id===id)||null;
   function baseEligible(sub){ return !!sub && verdictOf(sub)==='pass' && decisionOf(sub)==='approved'; }
@@ -90,11 +84,11 @@
   function postEarnings(p,baseIds){
     const u=ugc()||{}; const c=postCreator(p);
     const base=baseIds.has(p.id)?basePer(c):0;
-    const ms=milestonesFor(p.views);
+    const vp=viewPay(p.views);
     const ad=(+u.ad_spend_share||0)*(+p.ad_spend||0);
-    // same rule as the server (api/_lib/earnings.js): milestones and ad share only count once the reel passed and was approved
+    // same rule as the server (api/_lib/earnings.js): view pay and ad share only count once the reel passed and was approved
     const paid=baseEligible(subById(p.submission_id));
-    return {base,milestones:ms,ad_share:ad,paid,total:paid?base+ms+ad:0};
+    return {base,view_pay:vp,ad_share:ad,paid,total:paid?base+vp+ad:0};
   }
   function creatorStats(c){
     const baseIds=basePostIds();
@@ -318,17 +312,17 @@
 
   /* ---------- 3. live posts ---------- */
   function windowNote(p){
-    const u=ugc(); const t=ts(p); if(!u||!t||!u.milestone_window_days) return '';
-    const end=t+u.milestone_window_days*864e5; const left=Math.ceil((end-Date.now())/864e5);
-    return left>0?`milestone window: ${left} day${left===1?'':'s'} left`:'milestone window closed';
+    const u=ugc(); const t=ts(p); if(!u||!t||!u.view_window_days) return '';
+    const end=t+u.view_window_days*864e5; const left=Math.ceil((end-Date.now())/864e5);
+    return left>0?`views count for: ${left} day${left===1?'':'s'} left`:'views stopped counting';
   }
   function renderPosts(){
     const baseIds=basePostIds(); const u=ugc()||{};
     const posts=S.posts.slice().sort((a,b)=>ts(b)-ts(a));
     if(!posts.length){ $('v-posts').innerHTML='<div class="card quiet empty">No live posts yet. They show up once a creator pastes a post link.</div>'; return; }
-    $('v-posts').innerHTML=`<p class="small dim" style="margin:0 0 10px">Base ${esc(money((u.tracks&&u.tracks.operator&&u.tracks.operator.base_per_reel)||0))} operator, ${esc(money((u.tracks&&u.tracks.genz&&u.tracks.genz.base_per_reel)||0))} gen z, once per approved reel that passed the check. Milestones ${u.milestones_cumulative===false?'pay the top tier reached':'stack'}. Ad share ${esc(pct(+u.ad_spend_share||0))} of spend.</p>`+
+    $('v-posts').innerHTML=`<p class="small dim" style="margin:0 0 10px">Base ${esc(money((u.tracks&&u.tracks.operator&&u.tracks.operator.base_per_reel)||0))} operator, ${esc(money((u.tracks&&u.tracks.genz&&u.tracks.genz.base_per_reel)||0))} gen z, once per approved reel that passed the check. Views ${esc(money(+u.pay_per_1000_views||0))} per 1,000, up to ${esc(n0(+u.max_paid_views||0))} a video. Ad share ${esc(pct(+u.ad_spend_share||0))} of spend.</p>`+
     posts.map(p=>{
-      const c=postCreator(p)||{}; const sub=subById(p.submission_id); const e=postEarnings(p,baseIds); const nx=nextMilestone(p.views);
+      const c=postCreator(p)||{}; const sub=subById(p.submission_id); const e=postEarnings(p,baseIds);
       const why=baseIds.has(p.id)?'':(!sub?'no matching submission':!baseEligible(sub)?(verdictOf(sub)!=='pass'?'check did not pass':'not approved yet'):'base counted on an earlier post');
       return `<article class="card quiet p-card" data-post="${esc(p.id)}">
         <div>
@@ -343,9 +337,7 @@
           <button class="btn sm hero">save numbers</button><p class="msg" role="status"></p>
         </form>
         <div>
-          <table class="earn"><tr><td>base</td><td class="n">${esc(money(e.base))}</td></tr>${why?`<tr><td colspan="2" class="small dim">${esc(why)}</td></tr>`:''}<tr><td>milestones</td><td class="n">${esc(money(e.milestones))}</td></tr><tr><td>ad share</td><td class="n">${esc(money(e.ad_share))}</td></tr><tr class="tot"><td>total</td><td class="n">${esc(money(e.total))}</td></tr></table>
-          <p class="small" style="margin:8px 0 0">${nx?`next: <b>${esc(n0(nx.views))} views</b> for +${esc(money(nx.bonus))}, ${esc(n0(nx.views-(+p.views||0)))} to go`:'every milestone hit'}</p>
-          ${nx?`<div class="meter" style="margin-top:6px"><span style="width:${Math.min(100,Math.max(0,((+p.views||0)/nx.views)*100)).toFixed(1)}%"></span></div>`:''}
+          <table class="earn"><tr><td>base</td><td class="n">${esc(money(e.base))}</td></tr>${why?`<tr><td colspan="2" class="small dim">${esc(why)}</td></tr>`:''}<tr><td>views</td><td class="n">${esc(money(e.view_pay))}</td></tr><tr><td>ad share</td><td class="n">${esc(money(e.ad_share))}</td></tr><tr class="tot"><td>total</td><td class="n">${esc(money(e.total))}</td></tr></table>
         </div>
       </article>`;
     }).join('');

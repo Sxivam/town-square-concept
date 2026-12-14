@@ -21,7 +21,7 @@ Every creator call sends header `x-creator-token: <token>`. Admin calls send `x-
 
 GET  /api/config                      -> { mode:"mock"|"live", claude:"mock"|"live", ig:"live"|"mock"|"off", pay: <pay-config>, brief: <ugc-brief> }
 POST /api/creators   {name, handle, email?, track, persona, role, company?, team_size?, platforms[], why?, ref?} -> {creator, token}
-GET  /api/me                          -> {creator, intake:{reels[],profile}|null, submissions[], posts[], earnings:{base, milestones, ad_share, referral, total, pending}}
+GET  /api/me                          -> {creator, intake:{reels[],profile}|null, submissions[], posts[], earnings:{base, view_pay, ad_share, referral, total, pending}}
 POST /api/intake     {urls?:[ "<reel url>" | {url, caption?, views?} ], reel_ids?:[uuid]}  (3..5 in total; reel_ids = synced reels from /api/ig/reels; caption/views = what the creator typed for a link that came back ok:false)
                      -> {reels:[{id, source:"link"|"typed"|"ig_api", url, shortcode, ok, caption, hook, format_guess, on_camera, style, likes?, comments?, views?, reach?, shares?, saved?, posted_at?, notes}], profile:{voice, strengths[], gaps[], best_fit_formats[ids], recommended_angles[{format_id,title,why}], score_0_100}}
 POST /api/upload-url {filename, content_type} -> {path, signed_url|null, mode}   (Supabase Storage bucket "ugc-videos"; mock returns signed_url null and the browser skips upload)
@@ -47,7 +47,7 @@ GET  /api/admin/queue -> {creators[], submissions[] (with creator + check), post
 
 ## Earnings math (pay-config.ugc)
 base: base_per_reel of the creator's track for each submission with verdict pass AND admin decision approved AND a post url.
-milestones: per post, sum of bonuses for every milestone views >= threshold (cumulative).
+view_pay: per post, pay_per_1000_views for each 1,000 views (pro rata), counting at most max_paid_views.
 ad_share: ad_spend_share * post.ad_spend.
 referral: referral_per_creator * creators whose ref == this creator's handle.
 

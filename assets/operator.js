@@ -47,7 +47,9 @@
     return (c && ps.find(p => p.id === c.persona)) || (c && ps.find(p => p.track === c.track)) || null;
   }
   function angleFor(f, p){ const a = p && p.angles && p.angles[f.id]; return a || { title: f.name, prompt: f.one_line, hook_examples: arr(f.hooks).slice(0, 3) }; }
-  function milestones(){ const p = ugcPay(); return arr(p && p.cpm_milestones).slice().sort((a, b) => num(a.views) - num(b.views)); }
+  // pay for views on one post, same rule as the server (api/_lib/earnings.js)
+  function viewPay(views){ const p = ugcPay() || {}; return Math.round(Math.min(Math.max(num(views), 0), num(p.max_paid_views) || Infinity) / 1000 * num(p.pay_per_1000_views) * 100) / 100; }
+  function viewRate(){ const p = ugcPay() || {}; return num(p.pay_per_1000_views) ? money(p.pay_per_1000_views) + ' per 1,000 views' : ''; }
 
   /* ---------- api ---------- */
   function apiError(kind, status, msg){ const e = new Error(msg || kind); e.kind = kind; e.status = status || 0; e.serverMsg = msg || ''; return e; }
@@ -258,7 +260,7 @@
     if (body.dataset.built) return;
     body.dataset.built = '1';
     const tracks = (ugcPay() && ugcPay().tracks) || {};
-    const per = t => tracks[t] && has(tracks[t].base_per_reel) ? money(tracks[t].base_per_reel) + ' a reel that passes, plus view bonuses' : '';
+    const per = t => tracks[t] && has(tracks[t].base_per_reel) ? money(tracks[t].base_per_reel) + ' a reel that passes' + (viewRate() ? ', plus ' + viewRate() : '') : '';
     const q = new URLSearchParams(location.search);
     const ref = (q.get('ref') || '').replace(/^@+/, '').replace(/[^\w.\-]/g, '').slice(0, 40);
     body.innerHTML = '<form class="card" id="op-jf" novalidate style="max-width:760px;margin-top:8px">' +
@@ -905,7 +907,7 @@
         '<li><b>Turn on the paid partnership label.</b> On Instagram: advanced settings, then "add paid partnership label". On TikTok: the content disclosure toggle. On LinkedIn, X and YouTube: add "#ad" or "paid partnership with Town" at the start of the caption.</li>' +
         '<li><b>Tag <code>@town</code></b> in the caption and on the video if the app lets you.</li>' +
         '<li><b>Use your caption.</b> Your own words are fine, keep the hook and the tag.</li>' +
-        '<li><b>Keep it public</b> while views count toward bonuses' + (ugcPay() && ugcPay().milestone_window_days ? ' (the first ' + esc(ugcPay().milestone_window_days) + ' days)' : '') + '.</li>' +
+        '<li><b>Keep it public</b> while views count toward your pay' + (ugcPay() && ugcPay().view_window_days ? ' (the first ' + esc(ugcPay().view_window_days) + ' days)' : '') + '.</li>' +
       '</ol><div id="op-post-cap"></div></div>' +
       '<form class="card" id="op-pf" novalidate><h3>paste the live link</h3>' +
         (list.length > 1 ? '<div class="field"><label for="op-psub">which take?</label><select id="op-psub">' + list.map(s => '<option value="' + esc(s.id) + '">' + esc(fmtName(s.format_id) + ': ' + (s.angle_title || 'take')) + '</option>').join('') + '</select></div>' : '<p class="small">For <b>' + esc(fmtName(first.format_id)) + ': ' + esc(first.angle_title || 'your take') + '</b>.</p>') +
@@ -944,13 +946,12 @@
   }
 
   /* ---------- 7 tracker ---------- */
-  function msBonus(views){ return milestones().filter(m => num(views) >= num(m.views)).reduce((a, m) => a + num(m.bonus), 0); }
   function trackBase(){ const p = ugcPay(), c = creator(); const t = p && c && p.tracks && p.tracks[c.track]; return t ? num(t.base_per_reel) : 0; }
   // mirrors the server rule: money is confirmed once the take passed, Town approved it and it is live; before that it is pending
   function estEarned(s, post){
     const p = ugcPay() || {};
     if (s.decision === 'rejected' || s.decision === 'changes' || s.verdict !== 'pass') return { v: 0, pending: false };
-    const extra = post ?msBonus(post.views) + num(p.ad_spend_share) * num(post.ad_spend) : 0;
+    const extra = post ? viewPay(post.views) + num(p.ad_spend_share) * num(post.ad_spend) : 0;
     const base = s.verdict === 'pass' ? trackBase() : 0;
     return { v: base + extra, pending: !(s.verdict === 'pass' && s.decision === 'approved' && post && post.url) };
   }
@@ -997,21 +998,20 @@
     }
 
     // earnings
-    const ms = milestones();
+    const cap = num(p.max_paid_views);
     const postCards = ps.map(post => {
-      const v = num(post.views), next = ms.find(m => num(m.views) > v), prevM = ms.filter(m => num(m.views) <= v).pop();
-      const lo = prevM ? num(prevM.views) : 0, hi = next ? num(next.views) : lo, frac = next ? (v - lo) / Math.max(1, hi - lo) : 1;
+      const v = num(post.views), frac = cap ? Math.min(1, v / cap) : 0;
       const s = ss.find(x => x.id === post.submission_id) || {};
       const href = safeUrl(post.url);
       return '<div class="card quiet"><div class="row" style="justify-content:space-between"><b style="font-weight:500">' + esc(s.angle_title || fmtName(s.format_id) || 'your post') + '</b>' + (href ? '<a class="op-a" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer nofollow">open</a>' : '') + '</div>' +
-        '<div class="op-stats" style="margin-top:6px"><span><b>' + fmtInt(v) + '</b> views</span><span>bonuses so far <b>' + money(msBonus(v)) + '</b></span></div>' +
-        '<div class="op-ms"><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(frac * 100) + '" aria-label="progress to the next view milestone"><span style="width:' + Math.round(Math.min(1, frac) * 100) + '%"></span></div>' +
-        '<p class="dim">' + (next ? fmtInt(hi - v) + ' views to ' + fmtInt(hi) + ', which adds ' + money(next.bonus) : (ms.length ? 'every milestone hit. legend.' : '')) + '</p></div></div>';
+        '<div class="op-stats" style="margin-top:6px"><span><b>' + fmtInt(v) + '</b> views</span><span>view pay so far <b>' + money(viewPay(v)) + '</b></span></div>' +
+        (cap ? '<div class="op-ms"><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(frac * 100) + '" aria-label="views counted toward the most one video can earn"><span style="width:' + Math.round(frac * 100) + '%"></span></div>' +
+        '<p class="dim">' + (v < cap ? esc(viewRate()) + ', up to ' + money(viewPay(cap)) + ' a video' : 'the most one video can earn. legend.') + '</p></div>' : '') + '</div>';
     }).join('');
     const refCount = num(p.referral_per_creator) ? Math.round(num(e.referral) / num(p.referral_per_creator)) : 0;
     $('#op-t-earn').innerHTML = '<div class="grid g2" style="align-items:start"><div class="card hero-ring"><h3>where it comes from</h3><ul class="op-break">' +
       '<li><span>Base pay for passed, approved, live reels</span><b>' + money(e.base) + '</b></li>' +
-      '<li><span>View milestones</span><b>' + money(e.milestones) + '</b></li>' +
+      '<li><span>Pay for views</span><b>' + money(e.view_pay) + '</b></li>' +
       '<li><span>' + (has(p.ad_spend_share) ? pct(p.ad_spend_share) + ' of ad spend' : 'ad spend share') + '</span><b>' + money(e.ad_share) + '</b></li>' +
       '<li><span>Referrals' + (refCount ? ' (' + refCount + ')' : '') + '</span><b>' + money(e.referral) + '</b></li>' +
       '<li class="tot"><span>Confirmed total</span><b>' + money(total) + '</b></li>' +
@@ -1019,7 +1019,7 @@
       '<div style="margin-top:16px"><span class="label">confirmed vs pending</span><div class="meter" role="img" aria-label="' + money(total) + ' confirmed, ' + money(pending) + ' pending"><span style="width:' + (both ? Math.round(total / both * 100) : 0) + '%;background:var(--sage)"></span></div><p class="small" style="margin:6px 0 0"><span class="sw" style="background:var(--sage)"></span>' + money(total) + ' confirmed &nbsp; <span class="sw" style="background:var(--panel-2)"></span>' + money(pending) + ' pending</p></div>' +
       (arr(e.items).length ? '<details class="op-more" style="margin-top:14px"><summary>line by line</summary><ul class="op-break">' + arr(e.items).map(it => '<li><span>' + esc(it.label || it.kind) + (it.kind === 'pending' ? ' <span class="st wait">pending</span>' : '') + '</span><b>' + money(it.amount) + '</b></li>').join('') + '</ul></details>' : '') +
       '</div>' +
-      '<div><h3>view milestones per post</h3>' + (postCards || '<p class="small">Once a post is live, its progress to the next bonus shows here.</p>') + '</div></div>';
+      '<div><h3>view pay per post</h3>' + (postCards || '<p class="small">Once a post is live, what its views have earned shows here.</p>') + '</div></div>';
     $('#op-t-earn').querySelectorAll('.card.quiet + .card.quiet').forEach(c => c.style.marginTop = '12px');
 
     // pay rules, straight from pay-config
@@ -1031,9 +1031,9 @@
       (has(p.referral_per_creator) ? '<li><b>' + money(p.referral_per_creator) + '</b> for each creator who joins with your link.</li>' : '') +
       (p.payout_day ? '<li>Payouts every ' + esc(p.payout_day) + (has(p.payout_min) ? ', once you are over ' + money(p.payout_min) : '') + '.</li>' : '') +
       '</ul></div>' +
-      '<div class="card quiet"><h3>view milestones</h3><p class="small">' + (p.milestones_cumulative ? 'They stack: every milestone a post passes pays, not just the top one.' : 'You get the highest milestone a post reaches.') + (p.milestone_window_days ? ' Views count for the first ' + esc(p.milestone_window_days) + ' days.' : '') + '</p>' +
-      (ms.length ? '<div class="tw"><table><thead><tr><th scope="col">views</th><th scope="col" class="n">bonus</th>' + (p.milestones_cumulative ? '<th scope="col" class="n">running total</th>' : '') + '</tr></thead><tbody>' +
-        ms.map((m, i) => '<tr><td>' + fmtInt(m.views) + '</td><td class="n">+' + money(m.bonus) + '</td>' + (p.milestones_cumulative ? '<td class="n">' + money(ms.slice(0, i + 1).reduce((a, x) => a + num(x.bonus), 0)) + '</td>' : '') + '</tr>').join('') + '</tbody></table></div>' : '<p class="small">No milestones set.</p>') +
+      '<div class="card quiet"><h3>pay for views</h3>' + (viewRate() ? '<p><b>' + esc(viewRate()) + '</b>' + (cap ? ', counting up to ' + fmtInt(cap) + ' views a video.' : '.') + (p.view_window_days ? ' Views count for the first ' + esc(p.view_window_days) + ' days.' : '') + '</p>' +
+        '<div class="tw"><table><thead><tr><th scope="col">views</th><th scope="col" class="n">you earn</th></tr></thead><tbody>' +
+        [1000, 10000, 100000, 1000000].filter(n => !cap || n <= cap).map(n => '<tr><td>' + fmtInt(n) + '</td><td class="n">' + money(viewPay(n)) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="small">No pay for views set.</p>') +
       '</div></div>';
 
     // referral

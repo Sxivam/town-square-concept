@@ -1,6 +1,6 @@
 // Earnings math. Every number comes from data/pay-config.json (pay.ugc); nothing is hardcoded here.
 //   base       : track base_per_reel for each submission with verdict pass AND review approved AND a post url
-//   milestones : per post, bonuses for every cpm milestone views >= threshold (cumulative per pay config)
+//   view_pay   : per post, pay_per_1000_views for each 1,000 views, counting at most max_paid_views
 //   ad_share   : ad_spend_share * post.ad_spend
 //   referral   : referral_per_creator * creators whose ref == this creator's handle AND who have an approved, passed reel
 //   pending    : what is on the way but not earned yet (passed but not approved or not posted, or posts on unapproved reels)
@@ -8,11 +8,11 @@ import { readPay } from './config.js';
 
 const cents = (n) => Math.round((Number(n) || 0) * 100) / 100;
 
-export function milestoneBonus(views, ugc) {
-  const hit = (ugc.cpm_milestones || []).filter((m) => (Number(views) || 0) >= m.views);
-  if (!hit.length) return 0;
-  if (ugc.milestones_cumulative === false) return Math.max(...hit.map((m) => m.bonus));
-  return hit.reduce((sum, m) => sum + m.bonus, 0);
+// pay for views on one post: pro rata, so 500 views pay half the 1,000-view rate. Views past max_paid_views pay nothing.
+export function viewPay(views, ugc) {
+  const cap = Number(ugc.max_paid_views) || Infinity;
+  const counted = Math.min(Math.max(Number(views) || 0, 0), cap);
+  return cents((counted / 1000) * (Number(ugc.pay_per_1000_views) || 0));
 }
 
 // submissions: rows with .posts (see db.submissionsWithChecks). posts: all of the creator's posts.
@@ -20,7 +20,7 @@ export function computeEarnings({ creator, submissions, posts, referrals = 0, pa
   const ugc = pay.ugc;
   const rate = (ugc.tracks[creator.track] || {}).base_per_reel || 0;
   const items = [];
-  let base = 0, milestones = 0, adShare = 0, pending = 0;
+  let base = 0, views = 0, adShare = 0, pending = 0;
 
   const subById = new Map(submissions.map((s) => [s.id, s]));
   const isPaid = (s) => s && s.verdict === 'pass' && s.review_status === 'approved';
@@ -42,27 +42,27 @@ export function computeEarnings({ creator, submissions, posts, referrals = 0, pa
   }
 
   for (const p of posts) {
-    const bonus = milestoneBonus(p.views, ugc);
+    const bonus = viewPay(p.views, ugc);
     const share = cents((ugc.ad_spend_share || 0) * (Number(p.ad_spend) || 0));
     const sub = subById.get(p.submission_id);
     const paid = isPaid(sub);
     if (paid) {
-      milestones += bonus;
+      views += bonus;
       adShare += share;
     } else if (canPay(sub)) {
       pending += bonus + share;
     } else {
       continue; // post on a take that failed the check or was rejected: never payable, so not "pending" either
     }
-    if (bonus) items.push({ kind: paid ? 'milestone' : 'pending', post_id: p.id, amount: bonus, label: `${Number(p.views || 0).toLocaleString('en-US')} views` });
+    if (bonus) items.push({ kind: paid ? 'view_pay' : 'pending', post_id: p.id, amount: bonus, label: `${Number(p.views || 0).toLocaleString('en-US')} views` });
     if (share) items.push({ kind: paid ? 'ad_share' : 'pending', post_id: p.id, amount: share, label: 'share of ad spend' });
   }
 
   const referral = (ugc.referral_per_creator || 0) * (Number(referrals) || 0);
   if (referral) items.push({ kind: 'referral', amount: referral, label: `${referrals} creator${referrals === 1 ? '' : 's'} from your link` });
 
-  const out = { base: cents(base), milestones: cents(milestones), ad_share: cents(adShare), referral: cents(referral) };
-  out.total = cents(out.base + out.milestones + out.ad_share + out.referral);
+  const out = { base: cents(base), view_pay: cents(views), ad_share: cents(adShare), referral: cents(referral) };
+  out.total = cents(out.base + out.view_pay + out.ad_share + out.referral);
   out.pending = cents(pending);
   out.currency = pay.currency || 'USD';
   out.payout_day = ugc.payout_day || null;
