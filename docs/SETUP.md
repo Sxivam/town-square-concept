@@ -73,6 +73,13 @@ Each half switches on its own.
 
 A yellow bar across the top of `/operator` shows when either half is in demo mode.
 
+## Putting changes live
+
+A push to `main` deploys the live site, and a push to any other branch makes a preview. The Vercel project is on the free plan, which has one member, so Vercel only deploys when the newest commit is by that member (GitHub account `Sxivam`). If Vercel says the deployment was blocked, the commit author is the reason:
+
+- **"doesn't have permission to create deployments"**: the newest commit is by someone else. The code is safe on GitHub but not live.
+- **"couldn't find a Git account for the commit author"**: the email on the commit is not linked to a GitHub account. Check it with `git config user.email`.
+
 ## Where things live
 
 - `data/pay-config.json`: every pay number. Change pay here and nowhere else. The API and the pages read it.
