@@ -12,7 +12,9 @@ Run `python3 -m http.server 3000` in this folder and open http://localhost:3000/
 
 ## Putting changes live
 
-A push to `main` deploys the live site. The Vercel project is on the free plan, which has one member, so Vercel only deploys when the newest commit is by that member (GitHub account `Sxivam`). Anyone else's commits are safe on GitHub but not live until Sxivam adds a commit on top.
+A push or merge to `main` deploys the live site, whoever made the commit. Other branches and pull requests get their own preview link.
+
+Keep this repo public. The Vercel project is on the free plan, and while the repo was private Vercel blocked commits by anyone except the project's owner.
 
 ## The old site
 
