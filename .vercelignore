@@ -1,8 +1,4 @@
-# kept out of the deploy: these would otherwise be served as public files
-docs/
-supabase/
-dev-server.mjs
+# kept out of the deploy: this would otherwise be served as a public file
+README.md
 .env
 .env.*
-node_modules/
-tools/

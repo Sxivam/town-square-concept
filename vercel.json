@@ -3,17 +3,51 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/api/:path((?!router$).*)",
-      "destination": "/api/router?route=:path"
+      "source": "/",
+      "destination": "/plan"
     }
   ],
-  "functions": {
-    "api/router.js": {
-      "maxDuration": 60,
-      "includeFiles": "data/**"
-    }
-  },
   "redirects": [
+    {
+      "source": "/ugc-program",
+      "destination": "/plan",
+      "permanent": false
+    },
+    {
+      "source": "/research",
+      "destination": "/plan",
+      "permanent": false
+    },
+    {
+      "source": "/ugc",
+      "destination": "/plan",
+      "permanent": false
+    },
+    {
+      "source": "/join",
+      "destination": "/plan",
+      "permanent": false
+    },
+    {
+      "source": "/operator",
+      "destination": "/plan",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "/plan",
+      "permanent": false
+    },
+    {
+      "source": "/creators",
+      "destination": "/plan",
+      "permanent": false
+    },
+    {
+      "source": "/partners",
+      "destination": "/plan",
+      "permanent": false
+    },
     {
       "source": "/economics",
       "destination": "/plan",
