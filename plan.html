@@ -1,6 +1,6 @@
 <!doctype html><html lang="en" data-inline-films><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@300;400;500&family=Inter:wght@400;450;500&family=Caveat:wght@500&display=swap"><link rel="stylesheet" href="assets/ts.css"><link rel="stylesheet" href="assets/program.css">
 <title>Town Square: the plan</title>
-<meta name="claude:search" content="Town Square, the 90-day content and ads plan for Town as a click-through. Seven steps in the order they happen: the gap, founder stories, power users, everyday creators, big lifestyle voices, the ad engine, and day 90. A 12-week chart lights up one track at a time and all tracks drop into one weekly ad loop. Below it: the four tracks side by side, four founder films, story frames, and ad formats to remake.">
+<meta name="claude:search" content="Town Square, the 90-day content and ads plan for Town as a click-through. Seven steps in the order they happen: the gap, founder stories, power users, everyday creators, big trade voices, the ad engine, and day 90. A 12-week chart lights up one track at a time and all tracks drop into one weekly ad loop. Below it: the four tracks side by side, four founder films, story frames, and ad formats to remake.">
 <style>
 /* the plan: one chart that lights up a step at a time, then the detail for people who scroll */
 .tabsx{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px}
@@ -15,8 +15,6 @@
 @media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 .map{padding:26px 26px 24px;background:linear-gradient(#f7f7f3,#f1f1ec);border-right:1px solid var(--line);min-width:0}
 @media (max-width:900px){.map{border-right:0;border-bottom:1px solid var(--line);padding:18px 16px}}
-.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;letter-spacing:.04em;color:var(--ink-50);margin-bottom:8px}
-.wk span{padding-left:8px;border-left:1px solid var(--line-2)}
 .lanes{display:grid;gap:8px;position:relative}
 .lane{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .lbar{grid-column:var(--s)/13;position:relative;min-width:0;border-radius:10px;padding:11px 14px;border:1px dashed var(--line-2);color:var(--ink-50);overflow:hidden;transition:color .3s var(--out),border-color .3s var(--out),box-shadow .3s var(--out),transform .3s var(--out)}
@@ -99,19 +97,29 @@
 .out .sp span{margin-right:4px}
 .out .sp button{appearance:none;border:1px solid var(--line-2);background:var(--white);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
 .out .sp button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.out .sp+.sp{margin-top:7px}
-.out .ns{margin:2px 0 14px;text-align:center}
-.out .ns .bar{height:8px;border-radius:999px;background:var(--panel);overflow:hidden}
-.out .ns .bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--hero);transition:width .7s var(--out)}
-.out .ns span{display:block;margin-top:6px;font-size:13px;color:var(--ink-70)}
-.out .ns.hit span{color:var(--ink);font-weight:500}
-.out .pie{position:relative;width:176px;height:176px;margin:14px auto 10px}
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;letter-spacing:.04em;color:var(--ink-50);margin-bottom:8px}
+.wk span{padding-left:8px;border-left:1px solid var(--line-2)}
+.flow{list-style:none;margin:14px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.flow li{position:relative;padding:12px 10px 12px 12px;border-radius:14px;background:color-mix(in srgb,var(--hero) 38%,#fff);display:flex;flex-direction:column;gap:3px}
+.flow li+li::before{content:"→";position:absolute;left:-10px;top:50%;transform:translateY(-50%);width:12px;text-align:center;font-size:13px;color:var(--ink-50);z-index:1}
+.flow i{font-style:normal;font-family:var(--slab);font-size:20px;line-height:1}
+.flow b{font-weight:500;font-size:14.5px;line-height:1.2}
+.flow span{font-size:12.5px;line-height:1.3;color:var(--ink-70)}
+.tiers.get .tr div{background:color-mix(in srgb,var(--sky) 42%,#fff)}
+.out .lead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px;padding:16px 18px;border-radius:18px;background:var(--hero)}
+.out .lead b{font-family:var(--slab);font-weight:400;font-size:52px;letter-spacing:-.03em;line-height:1}
+.out .lead span{font-size:15px;line-height:1.3}
+.out .lead span small{display:block;margin:0;font-size:12.5px;color:var(--ink-70)}
+.out .gate{margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--ink);font-size:14px;line-height:1.4}
+.out .gate b{font-weight:500}
+@media (max-width:520px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li+li::before{display:none}}
+.out .pie{position:relative;width:150px;height:150px;margin:16px auto 10px}
 .out .pie svg{width:100%;height:100%;display:block}
 .out .pie circle{fill:none;stroke-width:5.2;transition:stroke-dasharray .7s var(--out),stroke-dashoffset .7s var(--out)}
 .out .pie .bg{stroke:var(--panel)}
 .out .pie .s1{stroke:var(--night)}.out .pie .s2{stroke:var(--sky)}.out .pie .s3{stroke:var(--clay)}
 .out .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.out .mid b{font-family:var(--slab);font-weight:400;font-size:34px;letter-spacing:-.03em;line-height:1}
+.out .mid b{font-family:var(--slab);font-weight:400;font-size:28px;letter-spacing:-.03em;line-height:1}
 .out .mid i{font-style:normal;font-size:12px;max-width:104px;color:var(--ink-70);margin-top:4px}
 .out .lg{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .out .lg li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:start}
@@ -134,6 +142,51 @@
 .four{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
 @media (max-width:1040px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.four{grid-template-columns:minmax(0,1fr)}}
+.wk-lead{font-size:19px;line-height:1.5;max-width:62ch;margin:0 0 22px}
+.wkx{overflow-x:auto;padding-bottom:4px}
+.wkg{display:grid;grid-template-columns:104px repeat(5,minmax(0,1fr));gap:8px 12px;min-width:820px;align-items:stretch}
+.wkg .dy{position:relative;display:flex;flex-direction:column;gap:7px;padding:16px;border-radius:18px;background:var(--white);border:1px solid var(--line);margin-bottom:8px}
+.wkg .dy::after{content:"";position:absolute;left:100%;top:50%;width:12px;height:2px;background:var(--line-2)}
+.wkg .dy:nth-of-type(5)::after{display:none}
+.wkg .dy.on{background:var(--hero);border-color:transparent}
+.wkg .ch{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12.5px;padding:4px 9px 4px 7px;border-radius:999px;background:var(--panel);color:var(--ink)}
+.wkg .dy.on .ch{background:rgba(255,255,255,.6)}
+.wkg .ch svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.wkg .d{font-family:var(--slab);font-size:26px;letter-spacing:-.02em;line-height:1;margin-top:4px}
+.wkg .dy b{font-weight:500;font-size:17px}
+.wkg .dy p{margin:0;font-size:14px;line-height:1.4;color:var(--ink-70)}
+.wkg .dy.on p{color:var(--ink)}
+.wkg .rl{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500}
+.wkg .rl::before{content:"";width:10px;height:10px;border-radius:50%}
+.wkg .rl:first-child::before{display:none}
+.wkg .rl.us::before{background:var(--night)}.wkg .rl.tw::before{background:var(--sky)}.wkg .rl.jd::before{background:var(--lilac)}
+.wkg .c{min-height:34px;border-radius:999px;border:1px dashed var(--line-2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.2;padding:5px 10px}
+.wkg .c.in{border:0}
+.wkg .us~.c.in{background:var(--night);color:#fff}
+.wkg .tw~.c.in{background:var(--sky);color:var(--ink)}
+.wkg .jd~.c.in{background:var(--lilac);color:var(--ink)}
+.wk-jd{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px 22px;align-items:start;margin-top:16px;padding:18px;border-radius:18px;background:var(--lilac)}
+.wk-jd .label{padding-top:3px;color:var(--ink)}
+.wk-jd b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+.wk-jd p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.wk-on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.wk-on>div{padding:18px;border-radius:18px;background:var(--panel)}
+.wk-on b{display:block;font-weight:500;font-size:17px;margin:6px 0 4px}
+.wk-on p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-70)}
+.yes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:center;padding:24px 26px;border-radius:22px;background:var(--night);color:#fff;margin-bottom:12px}
+.yes .label{grid-column:1/-1;color:rgba(255,255,255,.6)}
+.yes b{font-family:var(--slab);font-weight:400;font-size:clamp(30px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05}
+.yes p{margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,.85);max-width:56ch}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kc{border-radius:20px;background:var(--white);border:1px solid var(--line);overflow:hidden}
+.kc h3{margin:0;padding:13px 18px;font-family:var(--sans);font-weight:500;font-size:15px;letter-spacing:0}
+.k1 h3{background:var(--sky)}.k2 h3{background:var(--sage)}.k3 h3{background:var(--clay)}.k4 h3{background:var(--lilac)}
+.kc ul{list-style:none;margin:0;padding:6px 18px 12px}
+.kc li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4;color:var(--ink-70)}
+.kc li:last-child{border-bottom:0}
+.kc li b{display:block;font-weight:500;font-size:16px;color:var(--ink);margin-bottom:2px}
+@media (max-width:900px){.wk-jd,.wk-on,.yes{grid-template-columns:1fr}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.keys{grid-template-columns:1fr}}
 .trk{display:flex;flex-direction:column;gap:14px;padding:26px}
 .trk .n{font-size:13px;letter-spacing:.04em;color:var(--ink-50)}
 .trk h3{font-size:25px;margin:0}
@@ -181,7 +234,7 @@
 </style></head><body>
 <div class="concept">concept by Shivam Meet. not an official Town site.</div>
 <div class="nav"><div class="wrap"><a class="brand" href="./">town <i>square</i></a>
-<div class="links"><a href="#tracks">the four tracks</a><a href="#founder">founder films</a><a href="#loop">the ad engine</a><a href="#formats">ads to remake</a></div></div></div>
+<div class="links"><a href="#week">a week with us</a><a href="#keys">the access</a><a href="#tracks">the four tracks</a><a href="#founder">founder films</a><a href="#loop">the ad engine</a><a href="#formats">ads to remake</a></div></div></div>
 
 <header class="wrap" style="padding-block:56px 12px">
   <span class="slip">the next <b>90 days</b>, in the order they happen</span>
@@ -195,10 +248,10 @@
     <div class="map" id="map" aria-hidden="true">
       <div class="wk"><span>Month one</span><span>Month two</span><span>Month three</span></div>
       <div class="lanes">
-        <div class="lane" data-k="jd"><div class="lbar" style="--s:1;--c:#e5daf3"><strong>Founder stories</strong><em>JD, cut from his interviews</em></div></div>
+        <div class="lane" data-k="jd"><div class="lbar" style="--s:1;--c:#e5daf3"><strong>Founder stories</strong><em>JDG, cut from his interviews</em></div></div>
         <div class="lane" data-k="pu"><div class="lbar" style="--s:1;--c:#f8e9b4"><strong>Power users</strong><em>real customers, their own words</em></div></div>
         <div class="lane" data-k="ugc"><div class="lbar" style="--s:2;--c:#d7e4f5"><strong>Everyday creators</strong><em>free month first, then 5 → 10 → 15 → 25</em></div></div>
-        <div class="lane" data-k="big"><div class="lbar" style="--s:6;--c:#f8dcc6"><strong>Big lifestyle voices</strong><em>trades, repair shops, parents</em></div></div>
+        <div class="lane" data-k="big"><div class="lbar" style="--s:6;--c:#f8dcc6"><strong>Big trade voices</strong><em>trades, repair shops, shop owners</em></div></div>
         <div class="lane thin" data-k="ai"><div class="lbar" style="--s:1;--c:#dde9cf"><strong>AI studio fills the gaps</strong></div></div>
       </div>
       <div class="drop"><i></i><i></i><span>every video goes in</span><i></i><i></i></div>
@@ -217,32 +270,90 @@
   <p class="hint">Arrow keys work too.</p>
 </div></section>
 
+<section id="week"><div class="wrap">
+  <span class="slip">working with us, <b>week by week</b></span>
+  <h2 class="cap">what a week looks like for Town</h2>
+  <p class="wk-lead">One call, one channel, one board. We hold the yes on the creative, so Town's team spends about an hour a week, with JDG in the room for the decisions.</p>
+  <div class="wkx"><div class="wkg">
+    <span class="rl"></span>
+    <article class="dy"><span class="ch"><svg viewBox="0 0 16 16"><path d="M6 2 4.5 14M11.5 2 10 14M2.5 5.5h12M1.5 10.5h12"/></svg>Slack</span><span class="d">Mon</span><b>The Monday note</b><p>One page. What ran, what won, what we switched off, what is next.</p></article>
+    <article class="dy on"><span class="ch"><svg viewBox="0 0 16 16"><rect x="1.5" y="4" width="9" height="8" rx="2"/><path d="m10.5 7 4-2v6l-4-2"/></svg>Call, 30 min</span><span class="d">Tue</span><b>The weekly call</b><p>Ten on the ads, ten on creators and partnerships, ten on decisions.</p></article>
+    <article class="dy"><span class="ch"><svg viewBox="0 0 16 16"><path d="M6 2 4.5 14M11.5 2 10 14M2.5 5.5h12M1.5 10.5h12"/></svg>Slack thread</span><span class="d">Wed</span><b>Scripts locked</b><p>The week's scripts and briefs in one thread. We lock them that day.</p></article>
+    <article class="dy"><span class="ch"><svg viewBox="0 0 16 16"><rect x="1.5" y="4.5" width="13" height="9" rx="2"/><circle cx="8" cy="9" r="2.4"/><path d="M5.5 4.5 6.5 2.5h3l1 2"/></svg>Studio</span><span class="d">Thu</span><b>Make</b><p>Creators film. We edit. The AI studio fills the gaps.</p></article>
+    <article class="dy"><span class="ch"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="m6.5 5.5 4 2.5-4 2.5z"/></svg>Ad account</span><span class="d">Fri</span><b>Live</b><p>Finished ads posted in Slack, then live from Town's own ad account.</p></article>
+    <span class="rl us">Us</span><span class="c in">writes it</span><span class="c in">runs it</span><span class="c in">locks the scripts</span><span class="c in">films and edits</span><span class="c in">launches</span>
+    <span class="rl tw">Town's team</span><span class="c in">reads, 5 min</span><span class="c in">on the call</span><span class="c in">sees them, can flag</span><span class="c"></span><span class="c in">sees what went live</span>
+    <span class="rl jd">JDG</span><span class="c"></span><span class="c in">on the call</span><span class="c in">voice note, his films</span><span class="c"></span><span class="c"></span>
+  </div></div>
+  <div class="wk-jd"><span class="label">JDG's part</span>
+    <div><b>On the Tuesday call</b><p>He hears what won and makes the calls that only a founder can make.</p></div>
+    <div><b>The last word on his own films</b><p>Anything with his face or his voice goes out only after he has seen it.</p></div>
+    <div><b>One question a week</b><p>He answers it on a voice note. That answer becomes the next founder story.</p></div>
+  </div>
+  <div class="wk-on">
+    <div><span class="label">every day</span><b>A shared Slack channel</b><p>Questions answered the same working day. Nothing waits for the call.</p></div>
+    <div><span class="label">always open</span><b>One live board</b><p>Every ad, creator and partnership, with its status and its one number.</p></div>
+    <div><span class="label">once a month</span><b>The bigger look</b><p>60 minutes. What to scale, what to stop, and next month's budget.</p></div>
+  </div>
+  <a class="back-up" href="#keys">The access we need ↓</a>
+</div></section>
+
+<section id="keys"><div class="wrap">
+  <span class="slip">to run all of it, <b>we need the keys</b></span>
+  <h2 class="cap">the access we are asking for</h2>
+  <div class="yes"><span class="label">creative control</span><b>We hold the yes on the creative.</b><p>Scripts, edits and which ads we put forward are our call, inside rules Town sets once at the start. Town's team keeps the ad account and the budget. JDG keeps the last word on anything with his face or voice.</p></div>
+  <div class="keys">
+    <div class="kc k1"><h3>From marketing</h3><ul>
+      <li><b>Ad account</b>Meta. Town's team owns it and sets the budget. We get access to launch and pause our ads inside it.</li>
+      <li><b>Creator handles in ads</b>So a creator's video can run as an ad from their own name.</li>
+      <li><b>Town's social pages</b>We post and schedule the free clips.</li>
+      <li><b>Brand kit</b>Logos, fonts, colours, and what Town never says.</li></ul></div>
+    <div class="kc k2"><h3>From product</h3><ul>
+      <li><b>Free months of Pro</b>Codes we can hand out ourselves, as each creator and power user joins.</li>
+      <li><b>Referral links</b>One per creator, made by us. Tracked, at 10–30% for life.</li>
+      <li><b>The numbers</b>Sign-ups by ad and by creator. Read only.</li>
+      <li><b>A demo account</b>For screen recordings, plus a heads up on what ships next.</li></ul></div>
+    <div class="kc k3"><h3>From finance and legal</h3><ul>
+      <li><b>Creator pay</b>Per video, per 1,000 views, and the 5% ad share.</li>
+      <li><b>Referral payouts</b>Who pays the lifetime share, and how often.</li>
+      <li><b>One contract</b>That gives Town the right to run every video as an ad.</li>
+      <li><b>The base budget</b>A monthly ad number, and the sign-up cost that unlocks the next step.</li></ul></div>
+    <div class="kc k4"><h3>From JDG and the customer team</h3><ul>
+      <li><b>The interview clips</b>A yes to use them, and the full files.</li>
+      <li><b>JDG's voice note</b>One question a week.</li>
+      <li><b>The power users</b>A list of the heaviest users and a warm intro.</li>
+      <li><b>Their yes</b>To film them and run their story as an ad.</li></ul></div>
+  </div>
+  <p class="note"><b>Week one:</b> we sort out who at Town owns each of these. The team names above are our guess.</p>
+  <a class="back-up" href="#story">↑ Back to the plan</a>
+</div></section>
+
 <section id="tracks"><div class="wrap">
   <span class="slip">the four tracks, <b>side by side</b></span>
   <h2 class="cap">who films, and what each one needs</h2>
   <div class="four">
-    <article class="card trk t-jd"><span class="n">Starts week 1</span><h3>Founder stories</h3><p class="who">JD, cut from his published interviews.</p><p>A cartoon acts out the everyday problem. Then JD says the real thing behind it.</p>
-      <div class="cost"><span class="label">needs</span><div class="num word">A yes</div><p class="pay">To use the interview clips. No filming and no time from JD.</p></div></article>
+    <article class="card trk t-jd"><span class="n">Starts week 1</span><h3>Founder stories</h3><p class="who">JDG, cut from his published interviews.</p><p>A cartoon acts out the everyday problem. Then JDG says the real thing behind it.</p>
+      <div class="cost"><span class="label">needs</span><div class="num word">A yes</div><p class="pay">To use the interview clips. No filming. JDG signs off each film.</p></div></article>
     <article class="card trk t-pu"><span class="n">Weeks 1 to 4</span><h3>Power users</h3><p class="who">Town's own heavy users.</p><p>They talk and record on a phone. We find the story, script it, edit it and run it as an ad.</p>
       <div class="cost"><span class="label">month one</span><div class="num">50<small>ads</small></div><p class="pay">Scripted, edited and run as ads.</p></div></article>
-    <article class="card trk t-ugc"><span class="n">Weeks 2 to 8</span><h3>Everyday creators</h3><p class="who">Lifestyle creators with small followings. Not tech reviewers.</p><p>They get a free month of Town first and become power users. Then 20 videos each, set in their own day. Found on Trybe, UGC Launch and by hand.</p>
+    <article class="card trk t-ugc"><span class="n">Weeks 2 to 8</span><h3>Everyday creators</h3><p class="who">People with real jobs and small followings. Not tech reviewers.</p><p>They get a free month of Town Pro first and become power users. Then 20 videos each, set in their own work day. Found on Trybe, UGC Launch and by hand.</p>
       <div class="cost"><span class="label">pay</span><div class="num">$40<small>a video</small></div><p class="pay">Plus $2 per 1,000 views, capped at 1M views a video. 5% of the ad spend when their video runs as an ad. And a referral link: 10–30% of the users they bring, for life.</p></div></article>
-    <article class="card trk t-big"><span class="n">Month two on</span><h3>Big lifestyle voices</h3><p class="who">Home renovation, repair shops, trades, parents.</p><p>Bigger channels whose followers have never been sold an AI. A few first, as a proof.</p>
+    <article class="card trk t-big"><span class="n">Month two on</span><h3>Big trade voices</h3><p class="who">Home renovation, repair shops, trades, small business owners.</p><p>Bigger channels whose followers have never been sold an AI. A few first, as a proof.</p>
       <div class="cost"><span class="label">terms</span><div class="num word">Per creator</div><p class="pay">Set one by one, after the proof.</p></div></article>
   </div>
 </div></section>
 
 <section id="founder"><div class="wrap">
   <span class="slip">founder-led, <b>already cut</b></span>
-  <h2 class="cap">four films from stories JD has already told</h2>
-  <p class="lead">One everyday problem each, acted out by the Townies. Then JD tells the real thing behind it. <a class="back-up" href="#story">↑ Back to the plan</a></p>
+  <h2 class="cap">four films from stories JDG has already told</h2>
+  <p class="lead">One everyday problem each, acted out by the Townies. Then JDG tells the real thing behind it. <a class="back-up" href="#story">↑ Back to the plan</a></p>
   <div class="films" id="films">
     <article class="fl"><a class="v" data-v="v24/03" href="https://town-ad-walkthrough.vercel.app/#f03" target="_blank" rel="noopener"><img loading="lazy" src="assets/plan/f03.jpg" alt=""><span class="play">Play, 47 sec</span></a><h3>It Canceled My Meeting</h3><q>It tells you why. You can always undo.</q><p>For people nervous about letting go.</p></article>
     <article class="fl"><a class="v" data-v="v24/16" href="https://town-ad-walkthrough.vercel.app/#f16" target="_blank" rel="noopener"><img loading="lazy" src="assets/plan/f16.jpg" alt=""><span class="play">Play, 30 sec</span></a><h3>Ask Bob</h3><q>Your Townie asks their Townies.</q><p>For sales and partnerships.</p></article>
     <article class="fl"><a class="v" data-v="v24/18" href="https://town-ad-walkthrough.vercel.app/#f18" target="_blank" rel="noopener"><img loading="lazy" src="assets/plan/f18.jpg" alt=""><span class="play">Play, 27 sec</span></a><h3>Yes, Go</h3><q>You say yes. It does the rest.</q><p>For managers and admins.</p></article>
     <article class="fl"><a class="v" data-v="v24/14b" href="https://town-ad-walkthrough.vercel.app/#f14" target="_blank" rel="noopener"><img loading="lazy" src="assets/plan/f14.jpg" alt=""><span class="play">Play, 44 sec</span></a><h3>The Lemon Lineup</h3><q>It checks the prices. You run the kitchen.</q><p>For restaurants and small businesses.</p></article>
   </div>
-  <p class="note"><b>Before these run:</b> JD's voice and footage are real. The cartoon scenes are invented to illustrate him. Town checks the product claims in each film and the permission on each interview.</p>
+  <p class="note"><b>Before these run:</b> JDG's voice and footage are real. The cartoon scenes are invented to illustrate him. Town checks the product claims in each film and the permission on each interview.</p>
 </div></section>
 
 <section id="frames"><div class="wrap">
@@ -268,7 +379,7 @@
     <li><span class="d">6</span><b>Remake</b>Winners get new faces, go out as free posts, and get clipped.</li>
   </ol>
   <p class="cycle-back">What won goes back into next week's briefs.</p>
-  <p class="note"><b>Where AI stops:</b> AI makes ads. Anything that sounds like a review is always a real person.</p>
+  <p class="note"><b>Where AI stops:</b> AI makes ads. Anything that sounds like a review is always a real person. Every paid video says it is paid.</p>
 </div></section>
 
 <section id="formats"><div class="wrap">
@@ -283,6 +394,7 @@
     <a class="ref" href="https://www.facebook.com/ads/library/?id=4525638154246169" target="_blank" rel="noopener"><span class="ph"><img loading="lazy" src="assets/plan/C1.jpg" alt=""></span><b>Straight to camera</b><span class="run">Wispr Flow · 19 days live</span><span>Ours: stop doing this by hand.</span></a>
     <a class="ref" href="https://www.facebook.com/ads/library/?id=4494771317402391" target="_blank" rel="noopener"><span class="ph"><img loading="lazy" src="assets/plan/C6.jpg" alt=""></span><b>Parent, one caption</b><span class="run">Granola · 32 days live</span><span>Ours: the sports schedule, on the calendar.</span></a>
   </div>
+  <a class="next" href="ugc-program" style="margin-top:36px"><div><span class="k">next: step 3 of 4</span><h3>See the UGC program</h3><p>How we'd work together, who we pay, the weekly loop and how we read it.</p></div><span class="go" aria-hidden="true">→</span></a>
 </div></section>
 
 <footer><div class="wrap"><p>Concept by Shivam Meet. Town and Townie are names of Town.com, Inc. Not affiliated with or endorsed by Town. Every number here is a planning assumption. Run lengths are from Meta's Ad Library, read on 14 December 2026.</p></div></footer>
@@ -293,12 +405,12 @@
   var S=[
    {tab:"The gap",when:"Before we start",lit:[],now:"",
     h:"Everyone sells AI to tech people. Nobody is talking to everyone else.",
-    p:"The parent with a sports schedule. The plumber with invoices. The shop owner. They would never say “agent”. They would use a personal AI that just helps.",
+    p:"The plumber with invoices. The shop owner with fifteen staff. The recruiter with a full inbox. They would never say “agent”. They would use a personal AI that just helps.",
     li:["Plain words: “your personal AI”","Real, everyday jobs","Faces that look like the viewer"],chips:[]},
-   {tab:"JD",when:"Week 1",lit:["jd"],now:"jd",
-    h:"Start with the stories JD has already told.",
-    p:"He has told them in interviews. We cut each one into a short film: a cartoon acts out the problem, then JD says the real thing.",
-    li:["Four films are already cut","No new filming, no time from JD","Needs a yes to use the clips"],chips:["Founder-led"],ex:{k:"The four films",sq:1,more:1,note:"JD's voice and footage are real. The cartoon scenes are invented to show his point.",p:[
+   {tab:"JDG",when:"Week 1",lit:["jd"],now:"jd",
+    h:"Start with the stories JDG has already told.",
+    p:"He has told them in interviews. We cut each one into a short film: a cartoon acts out the problem, then JDG says the real thing.",
+    li:["Four films are already cut","No new filming. JDG signs off each film","Needs a yes to use the clips"],chips:["Founder-led"],ex:{k:"The four films",sq:1,more:1,note:"JDG's voice and footage are real. The cartoon scenes are invented to show his point.",p:[
      {i:"f03",n:"It Canceled My Meeting",f:"47 sec",w:"It tells you why. You can always undo.",m:"v24/03",a:"f03"},
      {i:"f16",n:"Ask Bob",f:"30 sec",w:"Your Townie asks their Townies.",m:"v24/16",a:"f16"},
      {i:"f18",n:"Yes, Go",f:"27 sec",w:"You say yes. It does the rest.",m:"v24/18",a:"f18"},
@@ -306,21 +418,20 @@
    {tab:"Power users",when:"Weeks 1 to 4",lit:["jd","pu"],now:"pu",
     h:"Then the people who already love it.",
     p:"Town has power users in the thousands. We send a simple story frame. They record on a phone and drop the takes in a folder. We do the rest.",
-    li:["They only talk. We script and edit","Every one runs as an ad","The best also go out as free posts"],chips:["50 ads in month one"]},
+    li:["The best also go out as free posts"],chips:["50 ads in month one"],flow:[["They talk","on a phone, into a folder"],["We find the story","one frame, their words"],["We script and edit","they do nothing else"],["It runs as an ad","from Town's own page"]],get:{k:"What each power user gets",r:[["of Town Pro, on us","A free month"],["shown in the ad","Their business"]]}},
    {tab:"Creators",when:"Weeks 2 to 8",lit:["jd","pu","ugc"],now:"ugc",
     h:"Then everyday creators, who become power users first.",
-    p:"Lifestyle people, not tech reviewers. The first thing they get is a free month of Town. They use it for real, then film what it did for them.",
-    li:["First: a free month of Town, set up with them","Then 20 videos each, from their own day","5% of the ad spend when their video runs as an ad","A referral link: 10–30% of the users they bring, for life","Found on Trybe, UGC Launch and by hand"],chips:["Free month first","5 → 10 → 15 → 25 creators","$40 a video + $2 per 1,000 views","+ 5% of ad spend"],ex:{k:"People like this",p:[
-     {i:"c_sydney",n:"@sydneygerhardt",f:"8.3K on Instagram",w:"24, mom, everyday life in Knoxville",u:"https://www.instagram.com/sydneygerhardt/"},
-     {i:"c_liz",n:"@lifewithliiz2",f:"5.7K on Instagram",w:"Mom of two with a day job, Massachusetts",u:"https://www.instagram.com/lifewithliiz2/"},
-     {i:"c_bri",n:"@brilindsey.co",f:"11.6K on Instagram",w:"Works from home with kids, Texas",u:"https://www.instagram.com/brilindsey.co/"},
+    p:"People with real jobs, not tech reviewers. They use Town at work for a month, then film what it did for them.",
+    li:["20 videos each, from their own work day","Found on Trybe, UGC Launch and by hand","Every paid video says it is paid"],chips:["5 → 10 → 15 → 25, then up to 50"],get:{k:"What each creator gets",r:[["of Town Pro, first","A free month"],["a video","$40"],["per 1,000 views","$2"],["of the ad spend behind their video","5%"],["of the users they bring, for life","10–30%"]]},ex:{k:"People like this",p:[
+     {i:"c_liz",n:"@lifewithliiz2",f:"5.7K on Instagram",w:"Day job and two kids, Massachusetts",u:"https://www.instagram.com/lifewithliiz2/"},
+     {i:"c_bri",n:"@brilindsey.co",f:"11.6K on Instagram",w:"Works from home, Texas",u:"https://www.instagram.com/brilindsey.co/"},
      {i:"c_chuck",n:"@chucknastycarpentry",f:"6.3K on Instagram",w:"Carpenter and dad, funny on camera",u:"https://www.instagram.com/chucknastycarpentry/"},
      {i:"c_michael",n:"@hvacwithmichael",f:"2.7K on Instagram",w:"HVAC tech who makes his own memes",u:"https://www.instagram.com/hvacwithmichael/"},
      {i:"c_kaspy",n:"@kaspyhvac",f:"4K on Instagram",w:"Quit his job to start an HVAC company in Arizona",u:"https://www.instagram.com/kaspyhvac/"}]}},
    {tab:"Big voices",when:"Month two on",lit:["jd","pu","ugc","big"],now:"big",
     h:"Then bigger voices nobody else is buying.",
-    p:"Home renovation. Phone repair. Trades. Parents. Their followers are the people Town helps most, and no AI company is in their feed yet.",
-    li:["A few first, as a proof","Priced on their average views, not followers","Their videos get clipped into ads"],chips:["Lifestyle","Non-tech"],tiers:{k:"What a video is worth, at $20–50 per 1,000 views",r:[["about 30K views","$600–1.5K"],["about 120K views","$2.5K–6K"],["about 360K views","$7K–18K"]]},ex:{k:"Channels like this",note:"Views are the middle of each channel's last 30 or so videos, read 14 Dec. The price is what those views are worth, not a quote. Ad rights add 30–50%. Nobody here has been contacted yet.",p:[
+    p:"Home renovation. Phone repair. Trades. Small business owners. Their followers are the people Town helps most, and no AI company is in their feed yet.",
+    li:["A few first, as a proof","Priced on their average views, not followers","Their videos get clipped into ads"],chips:["Small business","Non-tech"],tiers:{k:"What a video is worth, at $20–50 per 1,000 views",r:[["about 30K views","$600–1.5K"],["about 120K views","$2.5K–6K"],["about 360K views","$7K–18K"]]},ex:{k:"Channels like this",note:"Views are the middle of each channel's last 30 or so videos, read 14 Dec. The price is what those views are worth, not a quote. Ad rights add 30–50%. Nobody here has been contacted yet.",p:[
      {i:"c_matt",n:"MattBangsWood",f:"488K subs · about 31K views a video",w:"Remodels his own properties and teaches the trades",v:"GhyNkza9Rbk",th:"v_matt",pr:"Worth about $600–1.5K"},
      {i:"c_roger",n:"Roger Wakefield",f:"735K subs · about 7K views a video",w:"Texas master plumber, talks to shop owners",v:"udK9IAP2VLM",th:"v_roger",pr:"Worth about $150–350"},
      {i:"c_dirt",n:"Dirt Perfect",f:"271K subs · about 124K views a video",w:"Runs an excavating business in Indiana, films the day",v:"6Yc_IrWNWIg",th:"v_dirt",pr:"Worth about $2.5K–6K"},
@@ -331,8 +442,8 @@
     p:"Every video takes the same road: into Town's own ad account, a small fair test, one number to read. Winners get more budget, new faces and free posts.",
     li:["AI fills the gaps: cartoons, desk scenes, demos","Anything that sounds like a review is a real person","What won goes into next week's briefs"],chips:[]},
    {tab:"Day 90",when:"Day 90",lit:["jd","pu","ugc","big","ai","eng"],now:"",end:1,
-    h:"The North Star: 250M views in 90 days.",
-    p:"What it takes, built from real averages. Change the budget and how the ads are bought.",
+    h:"By day 90: sign‑ups first, reach second.",
+    p:"On the base budget, from real averages. The budget only steps up when the sign-ups earn it.",
     li:[],chips:[],out:1}
   ];
   var i=0,map=document.getElementById('map'),tell=document.getElementById('tell'),tabs=document.getElementById('tabsx'),
@@ -344,7 +455,7 @@
     map.querySelectorAll('.lane').forEach(function(l){var k=l.dataset.k;l.classList.toggle('lit',s.lit.indexOf(k)>-1);l.classList.toggle('now',s.now===k)});
     map.classList.toggle('eng-on',s.lit.indexOf('eng')>-1);map.classList.toggle('eng-now',s.now==='eng');map.classList.toggle('end',!!s.end);
     tell.style.animation='none';tell.offsetWidth;tell.style.animation='';
-    tell.innerHTML='<span class="when"><b>'+(i+1)+'</b>'+esc(s.when)+'</span><h2>'+esc(s.h)+'</h2><p>'+esc(s.p)+'</p><ul class="dots">'+s.li.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(s.chips.length?'<div class="chips">'+s.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join('')+'</div>':'')+(s.tiers?'<div class="tiers"><span class="ex-k">'+esc(s.tiers.k)+'</span><div class="tr">'+s.tiers.r.map(function(r){return '<div><b>'+esc(r[1])+'</b><i>'+esc(r[0])+'</i></div>'}).join('')+'</div></div>':'')+(s.ex?'<div class="ex'+(s.ex.sq?' sq':'')+'"><span class="ex-k">'+esc(s.ex.k)+'</span>'+(s.ex.more?'<a class="ex-more" href="#founder">See all four below ↓</a>':'')+'<div class="ex-row">'+s.ex.p.map(function(x,n){return '<button class="ex-p" type="button" data-x="'+n+'" aria-label="'+esc(x.n)+'"><img src="assets/plan/'+x.i+'.jpg" alt=""></button>'}).join('')+'</div><div id="exc"></div><small>'+esc(s.ex.note||'Examples of the type. Nobody here has been contacted yet.')+'</small></div>':'');
+    tell.innerHTML='<span class="when"><b>'+(i+1)+'</b>'+esc(s.when)+'</span><h2>'+esc(s.h)+'</h2><p>'+esc(s.p)+'</p><ul class="dots">'+s.li.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(s.chips.length?'<div class="chips">'+s.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join('')+'</div>':'')+(s.flow?'<ol class="flow">'+s.flow.map(function(r,n){return '<li><i>'+(n+1)+'</i><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'}).join('')+'</ol>':'')+(s.get?'<div class="tiers get"><span class="ex-k">'+esc(s.get.k)+'</span><div class="tr">'+s.get.r.map(function(r){return '<div><b>'+esc(r[1])+'</b><i>'+esc(r[0])+'</i></div>'}).join('')+'</div></div>':'')+(s.tiers?'<div class="tiers"><span class="ex-k">'+esc(s.tiers.k)+'</span><div class="tr">'+s.tiers.r.map(function(r){return '<div><b>'+esc(r[1])+'</b><i>'+esc(r[0])+'</i></div>'}).join('')+'</div></div>':'')+(s.ex?'<div class="ex'+(s.ex.sq?' sq':'')+'"><span class="ex-k">'+esc(s.ex.k)+'</span>'+(s.ex.more?'<a class="ex-more" href="#founder">See all four below ↓</a>':'')+'<div class="ex-row">'+s.ex.p.map(function(x,n){return '<button class="ex-p" type="button" data-x="'+n+'" aria-label="'+esc(x.n)+'"><img src="assets/plan/'+x.i+'.jpg" alt=""></button>'}).join('')+'</div><div id="exc"></div><small>'+esc(s.ex.note||'Examples of the type. Nobody here has been contacted yet.')+'</small></div>':'');
     if(s.ex)pick(0);
     if(s.out){tell.insertAdjacentHTML('beforeend',OUTHTML);draw()}
     tabs.querySelectorAll('button').forEach(function(b,n){b.classList.toggle('on',n===i);b.classList.toggle('done',n<i);b.setAttribute('aria-selected',n===i)});
@@ -363,34 +474,27 @@
     var a=e.target.closest('a.vt');if(!a||!document.documentElement.hasAttribute('data-inline-films'))return;e.preventDefault();
     if(a.dataset.m){var v=document.createElement('video');v.src='https://town-ad-walkthrough.vercel.app/'+a.dataset.m+'.mp4';v.poster=a.querySelector('img').src;v.controls=true;v.autoplay=true;v.playsInline=true;a.innerHTML='';a.appendChild(v);a.removeAttribute('href');return}
     {a.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="video"></iframe>'}});
-  /* day 90: views by source. Paid = 3 months of spend / cost per 1,000 views. Organic scales with the program (25 creators and 5 big-voice videos per $50K a month). */
-  var SP=500000,MODE='reach',SHOW='views',RATE={reach:6,signup:14},CTR=.0105,CPL=27.39,NS=250e6;
-  function f(n){return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace('.0','')+'M':Math.round(n/1e3)+'K'}
-  var OUTHTML='<div class="out"><div class="sp"><span>Ad budget a month</span><button type="button" data-sp="50000">$50K</button><button type="button" data-sp="150000">$150K</button><button type="button" data-sp="500000">$500K</button></div>'
-    +'<div class="sp"><span>Ads bought for</span><button type="button" data-md="reach">Reach</button><button type="button" data-md="signup">Sign-ups</button></div>'
-    +'<div class="sp"><span>Show</span><button type="button" data-sh="views">Views</button><button type="button" data-sh="clicks">Clicks</button><button type="button" data-sh="signups">Actual sign-ups</button></div>'
-    +'<div class="pie"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="bg" cx="21" cy="21" r="15.915"/><circle class="s1" cx="21" cy="21" r="15.915"/><circle class="s2" cx="21" cy="21" r="15.915"/><circle class="s3" cx="21" cy="21" r="15.915"/></svg><div class="mid"><b id="o-t"></b><i id="o-u"></i></div></div>'
-    +'<div class="ns"><div class="bar"><i id="o-b"></i></div><span id="o-n"></span></div>'
-    +'<ul class="lg"><li><u class="c1"></u><div><b>Paid ads <em id="o-1"></em></b><span id="o-1t"></span></div></li>'
+/* day 90: sign-ups first, then overall reach. Views = 3 months of ads at about $14 per 1,000 views, plus creators' and big voices' own pages. Sign-ups = ads / about $27 each. Creators stop at 50. */
+  var SP=50000,CPM=14,CPL=27.39;
+  function f(n){return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace('.0','')+'M':n>=1e4?Math.round(n/1e3)+'K':(n/1e3).toFixed(1).replace('.0','')+'K'}
+  var OUTHTML='<div class="out"><div class="sp"><span>Ad budget a month</span><button type="button" data-sp="50000">Base $50K</button><button type="button" data-sp="150000">Step 2 $150K</button><button type="button" data-sp="500000">Step 3 $500K</button></div>'
+    +'<div class="lead"><b id="o-s"></b><span>sign-ups in 90 days<small>at about $27 of ads each, the Meta average</small></span></div>'
+    +'<div class="pie"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="bg" cx="21" cy="21" r="15.915"/><circle class="s1" cx="21" cy="21" r="15.915"/><circle class="s2" cx="21" cy="21" r="15.915"/><circle class="s3" cx="21" cy="21" r="15.915"/></svg><div class="mid"><b id="o-t"></b><i>overall views</i></div></div>'
+    +'<ul class="lg"><li><u class="c1"></u><div><b>Paid ads <em id="o-1"></em></b><span>Films, power users and the best creator videos. About $14 per 1,000 views on Meta in the US.</span></div></li>'
     +'<li><u class="c2"></u><div><b>Everyday creators <em id="o-2"></em></b><span id="o-2t"></span></div></li>'
     +'<li><u class="c3"></u><div><b>Big voices <em id="o-3"></em></b><span id="o-3t"></span></div></li></ul>'
-    +'<p class="clk" id="o-c"></p>'
-    +'<small>Not counted: Town’s own free posts, and views after day 90. Sources: ad costs from <a href="https://www.wordstream.com/blog/facebook-ads-benchmarks-2026" target="_blank" rel="noopener">WordStream</a>, <a href="https://creatify.ai/de/blog/what-is-a-good-cpc-cpm-and-ctr-for-meta-ads" target="_blank" rel="noopener">AdRiseLab</a>, <a href="https://triplewhale.com/blog/facebook-ads-benchmarks" target="_blank" rel="noopener">Triple Whale</a>, <a href="https://influee.co/ca/blog/good-cpm-facebook-ads" target="_blank" rel="noopener">Influee</a> and <a href="https://affectgroup.com/blog/average-tiktok-ads-cpm-in-the-united-states/" target="_blank" rel="noopener">Affect Group</a>; small-account Reels from <a href="https://www.sozee.ai/resources/instagram-reels-average-views/" target="_blank" rel="noopener">Sozee</a> and 36 recent reels from three of the creators above; YouTube from each channel’s own page.</small></div>';
+    +'<p class="gate"><b>The rule:</b> we stay on the base budget. It steps up only when a sign-up costs less than the number Town sets. If it does not, we stay on base and fix the ads.</p>'
+    +'<small>Town’s own page will move the sign-up number. Not counted: sign-ups from creator links, Town’s own free posts, and anything after day 90. Sources: ad costs from <a href="https://www.wordstream.com/blog/facebook-ads-benchmarks-2026" target="_blank" rel="noopener">WordStream</a>, <a href="https://creatify.ai/de/blog/what-is-a-good-cpc-cpm-and-ctr-for-meta-ads" target="_blank" rel="noopener">AdRiseLab</a> and <a href="https://triplewhale.com/blog/facebook-ads-benchmarks" target="_blank" rel="noopener">Triple Whale</a>; small-account Reels from <a href="https://www.sozee.ai/resources/instagram-reels-average-views/" target="_blank" rel="noopener">Sozee</a> and 36 recent reels from three of the creators above; YouTube from each channel’s own page.</small></div>';
   function draw(){var q=function(x){return tell.querySelector(x)};if(!q('.out'))return;
-    var k=SP/50000,paid=SP*3/RATE[MODE]*1000,ugc=1.5e6*k,big=.3e6*k,tot=paid+ugc+big,a=paid/tot*100,b=ugc/tot*100,c=big/tot*100,clk=paid*CTR,su=SP*3/CPL;
-    if(SHOW!=='views'){a=100;b=0;c=0}
+    var k=SP/50000,cr=Math.min(50,25*k),paid=SP*3/CPM*1000,ugc=1.5e6*cr/25,big=.3e6*k,tot=paid+ugc+big,a=paid/tot*100,b=ugc/tot*100,c=big/tot*100;
     q('.s1').style.strokeDasharray=a+' '+(100-a);q('.s1').style.strokeDashoffset=25;
     q('.s2').style.strokeDasharray=b+' '+(100-b);q('.s2').style.strokeDashoffset=25-a;
     q('.s3').style.strokeDasharray=c+' '+(100-c);q('.s3').style.strokeDashoffset=25-a-b;
-    q('#o-t').textContent=f(SHOW==='views'?tot:SHOW==='clicks'?clk:su);q('#o-u').textContent=(SHOW==='views'?'views':SHOW==='clicks'?'clicks':'sign-ups')+' in 90 days';q('#o-1').textContent=f(paid);q('#o-2').textContent=f(ugc);q('#o-3').textContent=f(big);
-    q('#o-1t').textContent='Films, power users and the best creator videos. '+(MODE==='reach'?'About $6 per 1,000 views when ads are bought for reach on TikTok and Meta.':'About $14 per 1,000 views when ads are bought for sign-ups on Meta in the US.');
-    q('#o-2t').textContent=Math.round(500*k).toLocaleString('en-US')+' videos from '+Math.round(25*k)+' creators, on their own pages. A small account’s reel gets about 700 to 2,300 views, and a few break out.';
+    q('#o-s').textContent=f(SP*3/CPL);q('#o-t').textContent=f(tot);q('#o-1').textContent=f(paid);q('#o-2').textContent=f(ugc);q('#o-3').textContent=f(big);
+    q('#o-2t').textContent=(cr*20).toLocaleString('en-US')+' videos from '+cr+' creators, on their own pages. A small account’s reel gets about 700 to 2,300 views, and a few break out.';
     q('#o-3t').textContent='About '+Math.round(5*k)+' videos. These channels get 7K to 124K views a video.';
-    q('#o-b').style.width=Math.min(100,tot/NS*100)+'%';q('#o-n').textContent=tot>=NS?'North Star reached: 250M views':f(tot)+' of the 250M North Star';
-    q('.ns').classList.toggle('hit',tot>=NS);
-    q('#o-c').innerHTML=MODE==='reach'?'<b>Reach buys views, not clicks.</b> Use it to spread the stories, and sign-up buying for the winners.':'<b>'+f(paid)+' views → '+f(clk)+' clicks → about '+f(su)+' sign-ups.</b> About 1 click per 100 views, and about $27 of ads per sign-up, the Meta average. Town’s own page moves the last number. Creator referral links come on top.';
-    tell.querySelectorAll('.sp button').forEach(function(x){x.classList.toggle('on',x.dataset.sp?+x.dataset.sp===SP:x.dataset.md?x.dataset.md===MODE:x.dataset.sh===SHOW)})}
-  tell.addEventListener('click',function(e){var b=e.target.closest('.sp button');if(!b)return;if(b.dataset.sp)SP=+b.dataset.sp;else if(b.dataset.md){MODE=b.dataset.md;if(MODE==='reach')SHOW='views'}else{SHOW=b.dataset.sh;if(SHOW!=='views')MODE='signup'}draw()});
+    tell.querySelectorAll('.sp button').forEach(function(x){x.classList.toggle('on',+x.dataset.sp===SP)})}
+  tell.addEventListener('click',function(e){var b=e.target.closest('.sp button');if(b){SP=+b.dataset.sp;draw()}});
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.n)});
   prev.addEventListener('click',function(){show(i-1)});
   next.addEventListener('click',function(){show(i===S.length-1?0:i+1)});
